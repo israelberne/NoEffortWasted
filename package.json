@@ -1,0 +1,29 @@
+{
+  "name": "no-effort-wasted",
+  "version": "0.1.0",
+  "description": "寸功不废 - AI编程智能体实践记录与作品集生成工具",
+  "main": "dist/index.js",
+  "bin": {
+    "new": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "scan": "ts-node src/index.ts scan",
+    "serve": "ts-node src/index.ts serve",
+    "test": "jest"
+  },
+  "keywords": ["ai-agent", "claude-code", "portfolio", "learning-tracker"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}

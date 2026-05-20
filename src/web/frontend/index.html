@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>寸功不废 -- AI编程实践记录</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>寸功不废</h1>
+    <p class="tagline">你的每一分钟投入，都会被记录，不会被浪费</p>
+    <nav>
+      <button class="tab active" data-view="overview">总览</button>
+      <button class="tab" data-view="daily">每日记录</button>
+      <button class="tab" data-view="projects">项目</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 总览视图 -->
+    <section id="view-overview" class="view active">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="section">
+        <h2>工具使用统计</h2>
+        <div id="tool-chart" class="chart"></div>
+      </div>
+      <div class="section">
+        <h2>每日投入时间线</h2>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 每日记录视图 -->
+    <section id="view-daily" class="view">
+      <div class="date-list" id="date-list"></div>
+      <div class="daily-detail" id="daily-detail">
+        <p class="placeholder">选择日期查看详情</p>
+      </div>
+    </section>
+
+    <!-- 项目视图 -->
+    <section id="view-projects" class="view">
+      <div class="project-list" id="project-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>寸功不废 (NoEffortWasted) -- AI编程实践记录与作品集生成工具</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
