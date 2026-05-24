@@ -12,8 +12,10 @@ export interface DailySummary {
   messageCount: number;
   /** 总工具调用数 */
   toolCallCount: number;
-  /** 总投入时间（毫秒） */
+  /** 总投入时间（毫秒）— AI active time */
   totalDurationMs: number;
+  /** 挂钟时长（毫秒）— wall-clock span */
+  wallClockMs: number;
   /** 按分类汇总 */
   byCategory: Record<Category, ClassifiedItem[]>;
   /** 提取的问题与解决 */

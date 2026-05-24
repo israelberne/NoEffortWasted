@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 新野兽派</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Archivo+Black&display=swap');
+
+:root { --bg:#fff; --text:#000; --pink:#ff69b4; --lime:#adff2f; --blue:#4169e1; --yellow:#ffd700; --orange:#ff4500; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Space Grotesk',sans-serif; }
+
+.hero { padding:60px 32px; border-bottom:8px solid var(--text); }
+.hero-title { font-family:'Archivo Black',sans-serif; font-size:clamp(60px,12vw,140px); line-height:0.9; letter-spacing:-0.03em; }
+.hero-title .accent { color:var(--pink); -webkit-text-stroke:3px var(--pink); }
+.hero-sub { font-size:14px; max-width:400px; margin-top:24px; line-height:1.8; }
+
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:8px solid var(--text); }
+.stat { padding:40px 24px; text-align:center; border-right:8px solid var(--text); }
+.stat:last-child { border-right:none; }
+.stat:nth-child(1) { background:var(--pink); }
+.stat:nth-child(2) { background:var(--lime); }
+.stat:nth-child(3) { background:var(--yellow); }
+.stat:nth-child(4) { background:var(--blue); color:#fff; }
+.stat .val { font-family:'Archivo Black',sans-serif; font-size:48px; line-height:1; }
+.stat .lbl { font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; margin-top:8px; }
+
+.cats { padding:48px 32px; border-bottom:8px solid var(--text); background:var(--text); color:var(--bg); }
+.cats h2 { font-family:'Archivo Black',sans-serif; font-size:36px; margin-bottom:32px; color:var(--pink); }
+.cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.cat { padding:24px; border:4px solid var(--pink); text-align:center; }
+.cat .name { font-family:'Archivo Black',sans-serif; font-size:20px; margin-bottom:8px; }
+.cat .num { font-family:'Archivo Black',sans-serif; font-size:40px; color:var(--lime); }
+
+.tl { padding:48px 32px; border-bottom:8px solid var(--text); background:var(--yellow); }
+.tl h2 { font-family:'Archivo Black',sans-serif; font-size:36px; margin-bottom:32px; }
+.tl-bars { display:flex; align-items:flex-end; gap:8px; height:140px; }
+.tl-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.tl-col .bar { width:100%; background:var(--text); min-height:4px; border:3px solid var(--text); }
+.tl-col .day { font-size:10px; font-weight:700; margin-top:8px; }
+
+.projs { padding:48px 32px; border-bottom:8px solid var(--text); }
+.projs h2 { font-family:'Archivo Black',sans-serif; font-size:36px; margin-bottom:32px; }
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.proj { padding:24px; border:4px solid var(--text); }
+.proj h3 { font-family:'Archivo Black',sans-serif; font-size:24px; margin-bottom:4px; }
+.proj .meta { font-size:12px; color:#666; }
+
+.tools { padding:48px 32px; background:var(--orange); color:#fff; }
+.tools h2 { font-family:'Archivo Black',sans-serif; font-size:36px; margin-bottom:32px; }
+.tool { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:4px solid rgba(255,255,255,0.3); }
+.tool .tname { font-family:'Archivo Black',sans-serif; font-size:20px; }
+.tool .tcount { font-family:'Archivo Black',sans-serif; font-size:28px; }
+
+footer { padding:24px; background:var(--text); color:var(--bg); text-align:center; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<section class="hero"><h1 class="hero-title">寸功<span class="accent">不废</span></h1><p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。</p></section>
+<div class="stats">
+  <div class="stat"><div class="val">40</div><div class="lbl">Sessions</div></div>
+  <div class="stat"><div class="val">30,372</div><div class="lbl">Messages</div></div>
+  <div class="stat"><div class="val">9,505</div><div class="lbl">Tool Calls</div></div>
+  <div class="stat"><div class="val">74h</div><div class="lbl">Duration</div></div>
+</div>
+<div class="cats"><h2>CLASSIFICATION</h2><div class="cat-grid">
+  <div class="cat"><div class="name">Core</div><div class="num">4,956</div></div>
+  <div class="cat"><div class="name">Tools</div><div class="num">3,812</div></div>
+  <div class="cat"><div class="name">Skills</div><div class="num">428</div></div>
+  <div class="cat"><div class="name">Memory</div><div class="num">186</div></div>
+  <div class="cat"><div class="name">Hooks</div><div class="num">94</div></div>
+  <div class="cat"><div class="name">Prompts</div><div class="num">29</div></div>
+</div></div>
+<div class="tl"><h2>DAILY</h2><div class="tl-bars">
+  <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+  <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+  <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+  <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+  <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+  <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+  <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+  <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+</div></div>
+<div class="projs"><h2>PROJECTS</h2><div class="proj-grid">
+  <div class="proj"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 74h</div></div>
+  <div class="proj"><h3>StarYi</h3><div class="meta">18 sessions · 32h</div></div>
+  <div class="proj"><h3>MetaVault</h3><div class="meta">12 sessions · 18h</div></div>
+  <div class="proj"><h3>OfferManager</h3><div class="meta">8 sessions · 9h</div></div>
+</div></div>
+<div class="tools"><h2>TOOLS</h2>
+  <div class="tool"><span class="tname">Bash</span><span class="tcount">3,241</span></div>
+  <div class="tool"><span class="tname">Read</span><span class="tcount">2,332</span></div>
+  <div class="tool"><span class="tname">Edit</span><span class="tcount">1,880</span></div>
+  <div class="tool"><span class="tname">Write</span><span class="tcount">1,133</span></div>
+  <div class="tool"><span class="tname">Grep</span><span class="tcount">712</span></div>
+  <div class="tool"><span class="tname">Glob</span><span class="tcount">389</span></div>
+  <div class="tool"><span class="tname">Agent</span><span class="tcount">258</span></div>
+</div>
+<footer>NOEFFORTWASTED · 寸功不废</footer>
+</body></html>

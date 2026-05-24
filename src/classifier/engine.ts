@@ -44,7 +44,7 @@ export class Classifier {
         problems.push({
           problem: truncate(msg.errorMessage || msg.content, 200),
           timestamp: msg.timestamp,
-          projectPath: msg.projectPath,
+          projectPath: session.projectPath,
           troubleshooting,
           solution,
           sessionId: session.id,
@@ -56,12 +56,12 @@ export class Classifier {
   }
 
   /** 提取今日收获（来自 away_summary） */
-  extractHighlights(sessions: Session[]): string[] {
-    const highlights: string[] = [];
+  extractHighlights(sessions: Session[]): { content: string; timestamp: string; projectPath?: string }[] {
+    const highlights: { content: string; timestamp: string; projectPath?: string }[] = [];
     for (const session of sessions) {
       for (const msg of session.messages) {
         if (msg.type === MessageType.System && msg.systemSubtype === 'away_summary' && msg.content.trim()) {
-          highlights.push(msg.content);
+          highlights.push({ content: msg.content, timestamp: msg.timestamp, projectPath: session.projectPath });
         }
       }
     }

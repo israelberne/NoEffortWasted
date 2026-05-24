@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — Apple 产品官网风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg: #000000;
+  --surface: rgba(255,255,255,0.06);
+  --surface2: rgba(255,255,255,0.1);
+  --text: #f5f5f7;
+  --text2: rgba(245,245,247,0.6);
+  --text3: rgba(245,245,247,0.35);
+  --accent: #2997ff;
+  --accent2: #5ac8fa;
+  --gradient1: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --gradient2: linear-gradient(180deg, #000 0%, #0a0a1a 100%);
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  padding: 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+nav .logo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+nav .links {
+  display: flex;
+  gap: 32px;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+nav .links span:hover { color: var(--text); cursor: pointer; }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(41,151,255,0.15) 0%, transparent 60%),
+              var(--bg);
+}
+
+.hero-eyebrow {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.hero-title {
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 21px;
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 600px;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: gap 0.3s;
+}
+
+.hero-cta:hover { gap: 12px; }
+.hero-cta::after { content: '›'; font-size: 20px; }
+
+/* ── Stats ── */
+.stats-section {
+  padding: 120px 40px;
+  text-align: center;
+}
+
+.stats-section h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stats-section .subtitle {
+  font-size: 19px;
+  color: var(--text2);
+  font-weight: 300;
+  margin-bottom: 80px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px 24px;
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.stat-card:hover {
+  transform: scale(1.02);
+  border-color: rgba(41,151,255,0.3);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 20px;
+}
+
+.stat-value {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 400;
+}
+
+/* ── Categories ── */
+.cat-section {
+  padding: 120px 40px;
+  background: var(--gradient2);
+}
+
+.cat-section h2 {
+  text-align: center;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 80px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cat-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(40px);
+  transition: all 0.3s;
+}
+
+.cat-card:hover {
+  border-color: rgba(41,151,255,0.3);
+  background: rgba(41,151,255,0.06);
+}
+
+.cat-card .cat-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cat-card .cat-cn {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 16px;
+}
+
+.cat-card .cat-num {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.cat-card .cat-unit {
+  font-size: 14px;
+  color: var(--text3);
+  margin-left: 4px;
+}
+
+.cat-card.wide {
+  grid-column: span 2;
+}
+
+/* ── Timeline ── */
+.tl-section {
+  padding: 120px 40px;
+  text-align: center;
+}
+
+.tl-section h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 80px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tl-chart {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+  padding: 0 20px;
+}
+
+.tl-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.tl-bar {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  opacity: 0.8;
+  transition: opacity 0.3s, transform 0.3s;
+  min-height: 4px;
+}
+
+.tl-bar:hover { opacity: 1; transform: scaleY(1.05); transform-origin: bottom; }
+
+.tl-bar-label {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 12px;
+  white-space: nowrap;
+}
+
+/* ── Projects ── */
+.proj-section {
+  padding: 120px 40px;
+  background: var(--gradient2);
+}
+
+.proj-section h2 {
+  text-align: center;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 80px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.proj-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 36px;
+  backdrop-filter: blur(40px);
+  transition: all 0.3s;
+}
+
+.proj-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(41,151,255,0.3);
+}
+
+.proj-card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.proj-card .proj-period {
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.proj-card .proj-stats {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* ── Tools ── */
+.tools-section {
+  padding: 120px 40px;
+  text-align: center;
+}
+
+.tools-section h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 80px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tool-list {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.tool-item .rank {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text3);
+  width: 24px;
+}
+
+.tool-item .tname {
+  font-size: 16px;
+  font-weight: 500;
+  width: 80px;
+}
+
+.tool-item .tbar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tool-item .tfill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 1s ease;
+}
+
+.tool-item .tcount {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text2);
+  width: 60px;
+  text-align: right;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeIn 0.8s ease 0.2s both; }
+.hero-title { animation: fadeIn 0.8s ease 0.4s both; }
+.hero-sub { animation: fadeIn 0.8s ease 0.6s both; }
+.hero-cta { animation: fadeIn 0.8s ease 0.8s both; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">寸功不废</div>
+  <div class="links">
+    <span>总览</span>
+    <span>每日</span>
+    <span>项目</span>
+    <span>工具</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">NoEffortWasted</div>
+  <h1 class="hero-title">每一分钟，都被记录。</h1>
+  <p class="hero-sub">AI 编程实践记录与作品集生成工具。你的每一份努力，都沉淀为新成果。</p>
+  <div class="hero-cta">查看你的实践数据</div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <h2>你的实践，一目了然。</h2>
+  <p class="subtitle">所有 AI 编程交互，完整记录。</p>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">💬</div>
+      <div class="stat-value">40</div>
+      <div class="stat-label">会话</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📝</div>
+      <div class="stat-value">30,372</div>
+      <div class="stat-label">消息</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-value">9,505</div>
+      <div class="stat-label">工具调用</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏱</div>
+      <div class="stat-value">74h</div>
+      <div class="stat-label">投入时间</div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="cat-section">
+  <h2>六维分类，精准洞察。</h2>
+  <div class="cat-grid">
+    <div class="cat-card wide">
+      <div class="cat-name">Core</div>
+      <div class="cat-cn">核心交互</div>
+      <div class="cat-num">4,956<span class="cat-unit">项</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-name">Tools</div>
+      <div class="cat-cn">工具使用</div>
+      <div class="cat-num">3,812<span class="cat-unit">项</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-name">Skills</div>
+      <div class="cat-cn">技能调用</div>
+      <div class="cat-num">428<span class="cat-unit">项</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-name">Memory</div>
+      <div class="cat-cn">记忆管理</div>
+      <div class="cat-num">186<span class="cat-unit">项</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-name">Hooks</div>
+      <div class="cat-cn">钩子事件</div>
+      <div class="cat-num">94<span class="cat-unit">项</span></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-name">Prompts</div>
+      <div class="cat-cn">提示词工程</div>
+      <div class="cat-num">29<span class="cat-unit">项</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="tl-section">
+  <h2>每日投入，清晰可见。</h2>
+  <div class="tl-chart">
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:20%"></div><div class="tl-bar-label">05-13</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:55%"></div><div class="tl-bar-label">05-14</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:30%"></div><div class="tl-bar-label">05-15</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:60%"></div><div class="tl-bar-label">05-16</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:45%"></div><div class="tl-bar-label">05-17</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:72%"></div><div class="tl-bar-label">05-18</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:100%"></div><div class="tl-bar-label">05-19</div></div>
+    <div class="tl-bar-wrap"><div class="tl-bar" style="height:85%"></div><div class="tl-bar-label">05-20</div></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="proj-section">
+  <h2>项目履历，完整呈现。</h2>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <h3>NoEffortWasted</h3>
+      <div class="proj-period">05-13 — 05-20</div>
+      <div class="proj-stats">
+        <span>40 会话</span>
+        <span>74h 投入</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <h3>StarYi</h3>
+      <div class="proj-period">05-08 — 05-12</div>
+      <div class="proj-stats">
+        <span>18 会话</span>
+        <span>32h 投入</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <h3>MetaVault</h3>
+      <div class="proj-period">04-28 — 05-07</div>
+      <div class="proj-stats">
+        <span>12 会话</span>
+        <span>18h 投入</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <h3>OfferManager</h3>
+      <div class="proj-period">04-25 — 04-27</div>
+      <div class="proj-stats">
+        <span>8 会话</span>
+        <span>9h 投入</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools -->
+<section class="tools-section">
+  <h2>工具使用，数据说话。</h2>
+  <div class="tool-list">
+    <div class="tool-item"><span class="rank">1</span><span class="tname">Bash</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+    <div class="tool-item"><span class="rank">2</span><span class="tname">Read</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+    <div class="tool-item"><span class="rank">3</span><span class="tname">Edit</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+    <div class="tool-item"><span class="rank">4</span><span class="tname">Write</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+    <div class="tool-item"><span class="rank">5</span><span class="tname">Grep</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+    <div class="tool-item"><span class="rank">6</span><span class="tname">Glob</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+    <div class="tool-item"><span class="rank">7</span><span class="tname">Agent</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>NoEffortWasted · 寸功不废 · AI 编程实践记录与作品集</p>
+</footer>
+
+</body>
+</html>

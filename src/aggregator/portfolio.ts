@@ -1,9 +1,13 @@
 import { Session } from '../models/session';
 import { ProjectSummary, Portfolio } from '../models/project-summary';
 import { DailySummary } from '../models/daily-summary';
+import { Classifier } from '../classifier/engine';
 
 /** 按项目聚合数据 */
 export function aggregateProject(sessions: Session[]): ProjectSummary[] {
+  const classifier = new Classifier();
+  const allProblems = classifier.extractProblems(sessions);
+
   const byProject = new Map<string, Session[]>();
   for (const session of sessions) {
     const key = session.projectPath || 'unknown';
@@ -32,6 +36,11 @@ export function aggregateProject(sessions: Session[]): ProjectSummary[] {
       .map(m => m.content.slice(0, 100))
       .slice(0, 5);
 
+    // 统计该项目已解决的问题数
+    const solvedProblems = allProblems
+      .filter(p => p.projectPath === projectPath && p.solution)
+      .length;
+
     summaries.push({
       name,
       path: projectPath,
@@ -41,8 +50,9 @@ export function aggregateProject(sessions: Session[]): ProjectSummary[] {
       messageCount: projectSessions.reduce((sum, s) => sum + s.messages.length, 0),
       toolCallCount: projectSessions.reduce((sum, s) => sum + s.toolCalls.length, 0),
       totalDurationMs: projectSessions.reduce((sum, s) => sum + s.totalDurationMs, 0),
+      wallClockMs: projectSessions.reduce((sum, s) => sum + s.wallClockMs, 0),
       coreTasks,
-      solvedProblems: 0, // 由 portfolio 聚合时填充
+      solvedProblems,
       toolStats,
     });
   }
@@ -66,12 +76,6 @@ export function aggregatePortfolio(sessions: Session[], dailySummaries: DailySum
     }
   }
 
-  const dailyTimeline = dailySummaries.map(d => ({
-    date: d.date,
-    durationMs: d.totalDurationMs,
-    sessionCount: d.sessionCount,
-  }));
-
   return {
     startDate: dates[0] || '',
     endDate: dates[dates.length - 1] || '',
@@ -80,8 +84,14 @@ export function aggregatePortfolio(sessions: Session[], dailySummaries: DailySum
     totalToolCalls: sessions.reduce((sum, s) => sum + s.toolCalls.length, 0),
     totalProjects: projects.length,
     totalDurationMs: sessions.reduce((sum, s) => sum + s.totalDurationMs, 0),
+    wallClockMs: sessions.reduce((sum, s) => sum + s.wallClockMs, 0),
     projects,
     toolStats,
-    dailyTimeline,
+    dailyTimeline: dailySummaries.map(d => ({
+      date: d.date,
+      durationMs: d.totalDurationMs,
+      wallClockMs: d.wallClockMs,
+      sessionCount: d.sessionCount,
+    })),
   };
 }

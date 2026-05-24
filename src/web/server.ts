@@ -4,12 +4,14 @@ import { NewConfig } from '../config/loader';
 import { Session } from '../models/session';
 import { DailySummary } from '../models/daily-summary';
 import { Portfolio } from '../models/project-summary';
+import { InsightSummary } from '../models/insight';
 import { registerRoutes } from './api/routes';
 
 interface AppData {
   sessions: Session[];
   dailySummaries: DailySummary[];
   portfolio: Portfolio;
+  insights: InsightSummary;
 }
 
 export async function startServer(config: NewConfig, data: AppData): Promise<void> {
@@ -19,13 +21,10 @@ export async function startServer(config: NewConfig, data: AppData): Promise<voi
   // API 路由
   app.use('/api', registerRoutes(data));
 
-  // 静态文件（前端）
-  const frontendDir = path.join(__dirname, 'frontend');
-  app.use(express.static(frontendDir));
-
-  // 首页
+  // 首页 — serve bento dashboard
+  const bentoPath = path.join(__dirname, '..', '..', 'concepts', 'concept-04-bento-v4.html');
   app.get('/', (_req: express.Request, res: express.Response) => {
-    res.sendFile(path.join(frontendDir, 'index.html'));
+    res.sendFile(bentoPath);
   });
 
   app.listen(port, () => {

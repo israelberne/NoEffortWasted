@@ -5,8 +5,22 @@ import { Category, CategoryLabel, ALL_CATEGORIES } from '../../models/category';
 import { ClassifiedItem } from '../../models/session';
 import { formatDuration, formatDate, shortProjectName, escapeMd } from './helpers';
 
+interface ReportOptions {
+  /** 描述截断长度 */
+  summaryMaxLength?: number;
+  /** 是否包含原始命令输出 */
+  includeRawCommands?: boolean;
+}
+
+const DEFAULT_OPTIONS: ReportOptions = {
+  summaryMaxLength: 200,
+  includeRawCommands: false,
+};
+
 /** 生成每日报告 Markdown */
-export function generateDailyReport(summary: DailySummary): string {
+export function generateDailyReport(summary: DailySummary, options?: ReportOptions): string {
+  const opts = { ...DEFAULT_OPTIONS, ...options };
+  const maxLen = opts.summaryMaxLength || 200;
   const lines: string[] = [];
 
   lines.push(`# ${formatDate(summary.date)} 实践记录`);
@@ -62,7 +76,8 @@ export function generateDailyReport(summary: DailySummary): string {
       for (const [proj, projItems] of byProject) {
         lines.push(`**${proj}** 代表性操作:`);
         for (const item of projItems.slice(0, 5)) {
-          lines.push(`- ${escapeMd(item.description)}`);
+          const desc = item.description.length > maxLen ? item.description.slice(0, maxLen) + '...' : item.description;
+          lines.push(`- ${escapeMd(desc)}`);
         }
         lines.push('');
       }
@@ -80,12 +95,13 @@ export function generateDailyReport(summary: DailySummary): string {
     for (const [proj, projItems] of byProject) {
       lines.push(`**${proj}**`);
       lines.push('');
-      // Core 类只展示用户指令（过滤掉工具调用噪音）
-      const displayItems = cat === Category.Core
+      // Core 类默认过滤工具调用噪音，includeRawCommands 时保留
+      const displayItems = cat === Category.Core && !opts.includeRawCommands
         ? projItems.filter(i => !i.description.startsWith('Bash:') && !i.description.startsWith('Read:') && !i.description.startsWith('Edit:') && !i.description.startsWith('Write:'))
         : projItems;
       for (const item of displayItems.slice(0, 15)) {
-        lines.push(`- ${escapeMd(item.description)}`);
+        const desc = item.description.length > maxLen ? item.description.slice(0, maxLen) + '...' : item.description;
+        lines.push(`- ${escapeMd(desc)}`);
       }
       if (displayItems.length > 15) {
         lines.push(`- ... 还有 ${displayItems.length - 15} 项`);
@@ -138,8 +154,8 @@ export function generateDailyReport(summary: DailySummary): string {
 }
 
 /** 将每日报告写入文件 */
-export function writeDailyReport(summary: DailySummary, outputDir: string): string {
-  const content = generateDailyReport(summary);
+export function writeDailyReport(summary: DailySummary, outputDir: string, options?: ReportOptions): string {
+  const content = generateDailyReport(summary, options);
   const dir = path.join(outputDir, 'daily');
   fs.mkdirSync(dir, { recursive: true });
   const filePath = path.join(dir, `${summary.date}.md`);

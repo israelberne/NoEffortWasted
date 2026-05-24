@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 极简高级风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap');
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --text: #e8e6e1;
+  --text2: #5a5852;
+  --accent: #c9a96e;
+  --accent2: #a68945;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 40px;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 120px;
+  background: var(--accent);
+  transform: translate(-50%, -180px);
+  opacity: 0.4;
+}
+
+.hero-label {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 60px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 40px;
+}
+
+.hero-title span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-tagline {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 400px;
+  line-height: 2;
+}
+
+/* ── Stats ── */
+.stats {
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+}
+
+.stat-cell {
+  background: var(--bg);
+  padding: 60px 40px;
+  text-align: left;
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+/* ── Categories ── */
+.categories {
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 60px;
+  padding-left: 2px;
+}
+
+.cat-list {
+  list-style: none;
+}
+
+.cat-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28px 0;
+  border-bottom: 1px solid #1a1a1a;
+  transition: all 0.4s ease;
+}
+
+.cat-item:hover {
+  padding-left: 20px;
+}
+
+.cat-item:hover .cat-name {
+  color: var(--accent);
+}
+
+.cat-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  transition: color 0.3s;
+}
+
+.cat-count {
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 0.1em;
+}
+
+.cat-bar {
+  width: 120px;
+  height: 1px;
+  background: #1a1a1a;
+  margin-left: 40px;
+  position: relative;
+}
+
+.cat-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1px;
+  background: var(--accent);
+  width: var(--w);
+}
+
+/* ── Timeline ── */
+.timeline {
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  gap: 32px;
+}
+
+.tl-date {
+  font-size: 11px;
+  color: var(--text2);
+  width: 80px;
+  letter-spacing: 0.05em;
+}
+
+.tl-track {
+  flex: 1;
+  height: 1px;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.tl-fill {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 3px;
+  background: var(--accent);
+  width: var(--w);
+}
+
+.tl-dur {
+  font-size: 11px;
+  color: var(--text2);
+  width: 80px;
+  text-align: right;
+}
+
+/* ── Projects ── */
+.projects {
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.proj-item {
+  padding: 40px 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.proj-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.proj-meta {
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+}
+
+/* ── Tools ── */
+.tools {
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  gap: 24px;
+}
+
+.tool-rank {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--text2);
+  width: 30px;
+}
+
+.tool-rank.accent { color: var(--accent); }
+
+.tool-name {
+  font-size: 13px;
+  width: 100px;
+}
+
+.tool-track {
+  flex: 1;
+  height: 1px;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.tool-fill {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 3px;
+  background: var(--accent);
+  width: var(--w);
+}
+
+.tool-count {
+  font-size: 11px;
+  color: var(--text2);
+  width: 60px;
+  text-align: right;
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 80px 40px;
+  text-align: center;
+  border-top: 1px solid #1a1a1a;
+}
+
+.footer p {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-label { animation: fadeUp 1s ease 0.2s both; }
+.hero-title { animation: fadeUp 1s ease 0.4s both; }
+.hero-tagline { animation: fadeUp 1s ease 0.6s both; }
+.stat-cell { animation: fadeUp 0.8s ease both; }
+.stat-cell:nth-child(1) { animation-delay: 0.1s; }
+.stat-cell:nth-child(2) { animation-delay: 0.2s; }
+.stat-cell:nth-child(3) { animation-delay: 0.3s; }
+.stat-cell:nth-child(4) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-label">NoEffortWasted</div>
+  <h1 class="hero-title">寸功<span>不废</span></h1>
+  <p class="hero-tagline">你的每一分钟投入，都会被记录，不会被浪费。<br>每一份努力都沉淀为新成果。</p>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="section-label">Overview</div>
+  <div class="stats-grid">
+    <div class="stat-cell">
+      <div class="stat-number">40</div>
+      <div class="stat-label">会话</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">30,372</div>
+      <div class="stat-label">消息</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">9,505</div>
+      <div class="stat-label">工具调用</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">74h</div>
+      <div class="stat-label">投入时间</div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="section-label">Classification</div>
+  <ul class="cat-list">
+    <li class="cat-item">
+      <span class="cat-name">Core</span>
+      <span class="cat-count">4,956</span>
+      <span class="cat-bar" style="--w:100%"></span>
+    </li>
+    <li class="cat-item">
+      <span class="cat-name">Tools</span>
+      <span class="cat-count">3,812</span>
+      <span class="cat-bar" style="--w:77%"></span>
+    </li>
+    <li class="cat-item">
+      <span class="cat-name">Skills</span>
+      <span class="cat-count">428</span>
+      <span class="cat-bar" style="--w:9%"></span>
+    </li>
+    <li class="cat-item">
+      <span class="cat-name">Memory</span>
+      <span class="cat-count">186</span>
+      <span class="cat-bar" style="--w:4%"></span>
+    </li>
+    <li class="cat-item">
+      <span class="cat-name">Hooks</span>
+      <span class="cat-count">94</span>
+      <span class="cat-bar" style="--w:2%"></span>
+    </li>
+    <li class="cat-item">
+      <span class="cat-name">Prompts</span>
+      <span class="cat-count">29</span>
+      <span class="cat-bar" style="--w:1%"></span>
+    </li>
+  </ul>
+</section>
+
+<!-- Timeline -->
+<section class="timeline">
+  <div class="section-label">Daily Investment</div>
+  <div class="tl-row"><span class="tl-date">05-20</span><span class="tl-track"><span class="tl-fill" style="--w:85%"></span></span><span class="tl-dur">6h 22m</span></div>
+  <div class="tl-row"><span class="tl-date">05-19</span><span class="tl-track"><span class="tl-fill" style="--w:100%"></span></span><span class="tl-dur">7h 28m</span></div>
+  <div class="tl-row"><span class="tl-date">05-18</span><span class="tl-track"><span class="tl-fill" style="--w:72%"></span></span><span class="tl-dur">5h 24m</span></div>
+  <div class="tl-row"><span class="tl-date">05-17</span><span class="tl-track"><span class="tl-fill" style="--w:45%"></span></span><span class="tl-dur">3h 21m</span></div>
+  <div class="tl-row"><span class="tl-date">05-16</span><span class="tl-track"><span class="tl-fill" style="--w:60%"></span></span><span class="tl-dur">4h 30m</span></div>
+  <div class="tl-row"><span class="tl-date">05-15</span><span class="tl-track"><span class="tl-fill" style="--w:30%"></span></span><span class="tl-dur">2h 15m</span></div>
+  <div class="tl-row"><span class="tl-date">05-14</span><span class="tl-track"><span class="tl-fill" style="--w:55%"></span></span><span class="tl-dur">4h 06m</span></div>
+  <div class="tl-row"><span class="tl-date">05-13</span><span class="tl-track"><span class="tl-fill" style="--w:20%"></span></span><span class="tl-dur">1h 30m</span></div>
+</section>
+
+<!-- Projects -->
+<section class="projects">
+  <div class="section-label">Projects</div>
+  <div class="proj-item">
+    <div class="proj-name">NoEffortWasted</div>
+    <div class="proj-meta">40 sessions · 74h 11m · 05-13 ~ 05-20</div>
+  </div>
+  <div class="proj-item">
+    <div class="proj-name">StarYi</div>
+    <div class="proj-meta">18 sessions · 32h 45m · 05-08 ~ 05-12</div>
+  </div>
+  <div class="proj-item">
+    <div class="proj-name">MetaVault</div>
+    <div class="proj-meta">12 sessions · 18h 20m · 04-28 ~ 05-07</div>
+  </div>
+  <div class="proj-item">
+    <div class="proj-name">OfferManager</div>
+    <div class="proj-meta">8 sessions · 9h 30m · 04-25 ~ 04-27</div>
+  </div>
+</section>
+
+<!-- Tools -->
+<section class="tools">
+  <div class="section-label">Tool Usage</div>
+  <div class="tool-row"><span class="tool-rank accent">1</span><span class="tool-name">Bash</span><span class="tool-track"><span class="tool-fill" style="--w:100%"></span></span><span class="tool-count">3,241</span></div>
+  <div class="tool-row"><span class="tool-rank accent">2</span><span class="tool-name">Read</span><span class="tool-track"><span class="tool-fill" style="--w:72%"></span></span><span class="tool-count">2,332</span></div>
+  <div class="tool-row"><span class="tool-rank accent">3</span><span class="tool-name">Edit</span><span class="tool-track"><span class="tool-fill" style="--w:58%"></span></span><span class="tool-count">1,880</span></div>
+  <div class="tool-row"><span class="tool-rank">4</span><span class="tool-name">Write</span><span class="tool-track"><span class="tool-fill" style="--w:35%"></span></span><span class="tool-count">1,133</span></div>
+  <div class="tool-row"><span class="tool-rank">5</span><span class="tool-name">Grep</span><span class="tool-track"><span class="tool-fill" style="--w:22%"></span></span><span class="tool-count">712</span></div>
+  <div class="tool-row"><span class="tool-rank">6</span><span class="tool-name">Glob</span><span class="tool-track"><span class="tool-fill" style="--w:12%"></span></span><span class="tool-count">389</span></div>
+  <div class="tool-row"><span class="tool-rank">7</span><span class="tool-name">Agent</span><span class="tool-track"><span class="tool-fill" style="--w:8%"></span></span><span class="tool-count">258</span></div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>NoEffortWasted · 寸功不废</p>
+</footer>
+
+</body>
+</html>

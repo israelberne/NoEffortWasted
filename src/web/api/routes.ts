@@ -2,12 +2,16 @@ import { Router, Request, Response } from 'express';
 import { Session } from '../../models/session';
 import { DailySummary } from '../../models/daily-summary';
 import { Portfolio } from '../../models/project-summary';
-import { formatDuration } from '../../report/markdown/helpers';
+import { InsightSummary } from '../../models/insight';
+import { Category, CategoryLabel } from '../../models/category';
+import { Classifier } from '../../classifier/engine';
+import { formatDuration, formatDurationDual } from '../../report/markdown/helpers';
 
 interface AppData {
   sessions: Session[];
   dailySummaries: DailySummary[];
   portfolio: Portfolio;
+  insights: InsightSummary;
 }
 
 export function registerRoutes(data: AppData): Router {
@@ -26,6 +30,8 @@ export function registerRoutes(data: AppData): Router {
       messageCount: d.messageCount,
       toolCallCount: d.toolCallCount,
       duration: formatDuration(d.totalDurationMs),
+      durationShort: formatDuration(d.totalDurationMs, 'short'),
+      wallClock: formatDuration(d.wallClockMs, 'short'),
       projects: d.projects,
       problemCount: d.problems.length,
     }));
@@ -64,6 +70,8 @@ export function registerRoutes(data: AppData): Router {
       messageCount: s.messages.length,
       toolCallCount: s.toolCalls.length,
       duration: formatDuration(s.totalDurationMs),
+      durationShort: formatDuration(s.totalDurationMs, 'short'),
+      wallClock: formatDuration(s.wallClockMs, 'short'),
     }));
     res.json(list);
   });
@@ -76,6 +84,34 @@ export function registerRoutes(data: AppData): Router {
       return;
     }
     res.json(session);
+  });
+
+  // 洞察分析
+  router.get('/insights', (_req: Request, res: Response) => {
+    res.json(data.insights);
+  });
+
+  // 分类统计
+  router.get('/categories', (_req: Request, res: Response) => {
+    const classifier = new Classifier();
+    const items = classifier.classify(data.sessions);
+    const stats: Record<string, number> = {};
+    for (const cat of Object.values(Category)) {
+      stats[cat] = items.filter(i => i.category === cat).length;
+    }
+    res.json({ stats, labels: CategoryLabel });
+  });
+
+  // 分类详情
+  router.get('/categories/:name', (req: Request, res: Response) => {
+    const catName = req.params.name;
+    if (!Object.values(Category).includes(catName as Category)) {
+      res.status(400).json({ error: '无效的分类' });
+      return;
+    }
+    const classifier = new Classifier();
+    const items = classifier.classify(data.sessions).filter(i => i.category === catName);
+    res.json({ category: catName, label: CategoryLabel[catName as Category], items });
   });
 
   return router;

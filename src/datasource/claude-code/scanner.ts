@@ -7,10 +7,12 @@ import { ScanResult, SessionFile } from './types';
 export class Scanner {
   private dataDir: string;
   private excludeProjects: string[];
+  private includeProjects: string[];
 
-  constructor(dataDir: string, excludeProjects: string[] = []) {
+  constructor(dataDir: string, excludeProjects: string[] = [], includeProjects: string[] = []) {
     this.dataDir = dataDir;
     this.excludeProjects = excludeProjects;
+    this.includeProjects = includeProjects;
   }
 
   async scan(): Promise<ScanResult> {
@@ -28,6 +30,8 @@ export class Scanner {
     for (const entry of entries) {
       if (!entry.isDirectory()) continue;
       if (this.excludeProjects.includes(entry.name)) continue;
+      // 当 includeProjects 非空时，只扫描包含的项目
+      if (this.includeProjects.length > 0 && !this.includeProjects.includes(entry.name)) continue;
 
       const projectPath = decodeProjectPath(entry.name);
       const projectDir = path.join(projectsDir, entry.name);

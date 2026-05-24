@@ -51,14 +51,14 @@ export function classifyMessage(msg: Message, toolCalls: ToolCall[]): Classified
       for (const tc of msg.toolCalls) {
         if (tc.name === 'Skill') {
           items.push(makeToolItem(Category.Skills, msg, tc));
-        } else if (BUILTIN_TOOLS.has(tc.name)) {
-          items.push(makeToolItem(Category.Tools, msg, tc));
-        } else if (TASK_TOOLS.has(tc.name)) {
-          // Task 管理不单独列出，归入 Core 但不生成 item
         } else if (isMemoryTool(tc)) {
           items.push(makeToolItem(Category.Memory, msg, tc));
         } else if (isPromptTool(tc)) {
           items.push(makeToolItem(Category.Prompts, msg, tc));
+        } else if (BUILTIN_TOOLS.has(tc.name)) {
+          items.push(makeToolItem(Category.Tools, msg, tc));
+        } else if (TASK_TOOLS.has(tc.name)) {
+          // Task 管理不单独列出，归入 Core 但不生成 item
         } else {
           items.push(makeToolItem(Category.Tools, msg, tc));
         }
@@ -109,7 +109,7 @@ function makeToolItem(category: Category, msg: Message, tc: { name: string; inpu
 /** 判断工具调用是否为 Memory 操作 */
 function isMemoryTool(tc: { name: string; input: Record<string, unknown> }): boolean {
   const filePath = (tc.input.file_path || tc.input.filePath || '') as string;
-  return MEMORY_KEYWORDS.some(kw => filePath.includes(kw)) || filePath.includes(CLAUDE_MD);
+  return MEMORY_KEYWORDS.some(kw => filePath.includes(kw));
 }
 
 /** 判断工具调用是否为 Prompts 操作 */

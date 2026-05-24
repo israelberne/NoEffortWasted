@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — Y2K 数字风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root { --bg:#1a0033; --surface:rgba(255,0,255,0.06); --text:#ff00ff; --text2:rgba(255,0,255,0.5); --cyan:#00ffff; --yellow:#ffff00; --lime:#00ff00; --pink:#ff69b4; --border:rgba(255,0,255,0.2); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'VT323',monospace; font-size:16px; -webkit-font-smoothing:antialiased; }
+
+/* Starfield */
+body::before { content:''; position:fixed; top:0; left:0; right:0; bottom:0; background:radial-gradient(1px 1px at 10% 20%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 40% 60%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 70% 30%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 25% 75%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 55% 15%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 80% 50%,#fff 50%,transparent 100%); pointer-events:none; z-index:0; opacity:0.3; }
+
+.content { position:relative; z-index:1; }
+
+.hero { padding:80px 32px; text-align:center; }
+.hero-label { font-family:'Press Start 2P',monospace; font-size:8px; color:var(--cyan); letter-spacing:0.3em; margin-bottom:32px; text-shadow:0 0 8px var(--cyan); }
+.hero-title { font-family:'Press Start 2P',monospace; font-size:clamp(28px,5vw,56px); line-height:1.4; color:var(--yellow); text-shadow:0 0 20px var(--yellow),3px 3px 0 var(--pink); }
+.hero-sub { font-size:18px; color:var(--text2); max-width:500px; margin:32px auto 0; line-height:1.8; }
+
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; max-width:900px; margin:0 auto 48px; padding:0 32px; }
+.stat { background:var(--surface); border:2px solid var(--border); padding:28px; text-align:center; }
+.stat .val { font-family:'Press Start 2P',monospace; font-size:20px; color:var(--cyan); text-shadow:0 0 8px var(--cyan); }
+.stat .lbl { font-size:12px; color:var(--text2); margin-top:8px; }
+
+.cats { max-width:900px; margin:0 auto 48px; padding:0 32px; }
+.cats h2 { font-family:'Press Start 2P',monospace; font-size:10px; color:var(--lime); text-shadow:0 0 8px var(--lime); margin-bottom:24px; }
+.cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.cat { background:var(--surface); border:2px solid var(--border); padding:20px; text-align:center; }
+.cat .name { font-family:'Press Start 2P',monospace; font-size:8px; color:var(--pink); margin-bottom:12px; }
+.cat .num { font-family:'Press Start 2P',monospace; font-size:16px; color:var(--cyan); text-shadow:0 0 6px var(--cyan); }
+
+.tl { max-width:900px; margin:0 auto 48px; padding:0 32px; }
+.tl h2 { font-family:'Press Start 2P',monospace; font-size:10px; color:var(--lime); text-shadow:0 0 8px var(--lime); margin-bottom:24px; }
+.tl-bars { display:flex; align-items:flex-end; gap:4px; height:100px; }
+.tl-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.tl-col .bar { width:100%; background:var(--pink); min-height:4px; box-shadow:0 0 6px var(--pink); }
+.tl-col .day { font-family:'Press Start 2P',monospace; font-size:6px; color:var(--text2); margin-top:6px; }
+
+.projs { max-width:900px; margin:0 auto 48px; padding:0 32px; }
+.projs h2 { font-family:'Press Start 2P',monospace; font-size:10px; color:var(--lime); text-shadow:0 0 8px var(--lime); margin-bottom:24px; }
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.proj { background:var(--surface); border:2px solid var(--border); padding:20px; }
+.proj h3 { font-family:'Press Start 2P',monospace; font-size:9px; color:var(--yellow); text-shadow:0 0 4px var(--yellow); margin-bottom:8px; }
+.proj .meta { font-size:13px; color:var(--text2); }
+
+.tools { max-width:900px; margin:0 auto; padding:0 32px 80px; }
+.tools h2 { font-family:'Press Start 2P',monospace; font-size:10px; color:var(--lime); text-shadow:0 0 8px var(--lime); margin-bottom:24px; }
+.tool { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); }
+.tool .tname { font-family:'Press Start 2P',monospace; font-size:8px; color:var(--pink); }
+.tool .tcount { font-family:'Press Start 2P',monospace; font-size:10px; color:var(--cyan); text-shadow:0 0 4px var(--cyan); }
+
+footer { padding:24px; text-align:center; font-family:'Press Start 2P',monospace; font-size:7px; color:var(--text2); border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="content">
+<section class="hero"><div class="hero-label">★ NOEFFORTWASTED ★</div><h1 class="hero-title">寸功不废</h1><p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p></section>
+<div class="stats">
+  <div class="stat"><div class="val">40</div><div class="lbl">SESSIONS</div></div>
+  <div class="stat"><div class="val">30,372</div><div class="lbl">MESSAGES</div></div>
+  <div class="stat"><div class="val">9,505</div><div class="lbl">TOOL CALLS</div></div>
+  <div class="stat"><div class="val">74h</div><div class="lbl">DURATION</div></div>
+</div>
+<div class="cats"><h2>★ CLASSIFICATION</h2><div class="cat-grid">
+  <div class="cat"><div class="name">CORE</div><div class="num">4,956</div></div>
+  <div class="cat"><div class="name">TOOLS</div><div class="num">3,812</div></div>
+  <div class="cat"><div class="name">SKILLS</div><div class="num">428</div></div>
+  <div class="cat"><div class="name">MEMORY</div><div class="num">186</div></div>
+  <div class="cat"><div class="name">HOOKS</div><div class="num">94</div></div>
+  <div class="cat"><div class="name">PROMPTS</div><div class="num">29</div></div>
+</div></div>
+<div class="tl"><h2>★ DAILY</h2><div class="tl-bars">
+  <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+  <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+  <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+  <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+  <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+  <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+  <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+  <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+</div></div>
+<div class="projs"><h2>★ PROJECTS</h2><div class="proj-grid">
+  <div class="proj"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 74h</div></div>
+  <div class="proj"><h3>StarYi</h3><div class="meta">18 sessions · 32h</div></div>
+  <div class="proj"><h3>MetaVault</h3><div class="meta">12 sessions · 18h</div></div>
+  <div class="proj"><h3>OfferManager</h3><div class="meta">8 sessions · 9h</div></div>
+</div></div>
+<div class="tools"><h2>★ TOOLS</h2>
+  <div class="tool"><span class="tname">BASH</span><span class="tcount">3,241</span></div>
+  <div class="tool"><span class="tname">READ</span><span class="tcount">2,332</span></div>
+  <div class="tool"><span class="tname">EDIT</span><span class="tcount">1,880</span></div>
+  <div class="tool"><span class="tname">WRITE</span><span class="tcount">1,133</span></div>
+  <div class="tool"><span class="tname">GREP</span><span class="tcount">712</span></div>
+  <div class="tool"><span class="tname">GLOB</span><span class="tcount">389</span></div>
+  <div class="tool"><span class="tname">AGENT</span><span class="tcount">258</span></div>
+</div>
+<footer>★ NOEFFORTWASTED ★ 寸功不废 ★ 2026 ★</footer>
+</div>
+</body></html>

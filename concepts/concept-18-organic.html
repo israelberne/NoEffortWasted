@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 有机自然风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+:root { --bg:#f4f1eb; --surface:#fffdf8; --text:#3d3929; --text2:#8a7e6b; --text3:#bfb5a0; --accent:#6b8e5e; --accent2:#c17f3e; --accent3:#7a9eb0; --accent4:#b85c5c; --border:#e2dcd0; --organic:#d4c9b5; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Source Sans 3',sans-serif; font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+
+/* Organic shapes */
+.leaf { position:fixed; pointer-events:none; z-index:0; }
+.leaf-1 { top:5%; right:-5%; width:300px; height:300px; border-radius:60% 40% 50% 70%/50% 60% 40% 50%; background:rgba(107,142,94,0.06); }
+.leaf-2 { bottom:10%; left:-8%; width:350px; height:250px; border-radius:40% 60% 70% 30%/60% 40% 50% 70%; background:rgba(193,127,62,0.05); }
+
+.content { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:48px 32px; }
+
+.hero { margin-bottom:56px; }
+.hero-label { font-size:12px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+.hero-title { font-family:'Lora',serif; font-size:clamp(40px,7vw,72px); font-weight:700; line-height:1.1; letter-spacing:-0.01em; margin-bottom:12px; }
+.hero-title em { font-style:italic; color:var(--accent2); }
+.hero-sub { font-size:15px; font-weight:300; color:var(--text2); max-width:440px; line-height:1.8; }
+
+.section { margin-bottom:56px; }
+.section h2 { font-family:'Lora',serif; font-size:24px; font-weight:600; margin-bottom:24px; padding-bottom:12px; border-bottom:2px solid var(--organic); }
+
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:56px; }
+.stat { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; text-align:center; }
+.stat .val { font-family:'Lora',serif; font-size:36px; font-weight:700; line-height:1; margin-bottom:4px; }
+.stat:nth-child(1) .val { color:var(--accent); }
+.stat:nth-child(2) .val { color:var(--accent2); }
+.stat:nth-child(3) .val { color:var(--accent3); }
+.stat:nth-child(4) .val { color:var(--accent4); }
+.stat .lbl { font-size:12px; color:var(--text2); }
+
+.cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.cat { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.cat .name { font-family:'Lora',serif; font-size:18px; font-weight:600; margin-bottom:2px; }
+.cat .cn { font-size:12px; color:var(--text2); margin-bottom:12px; }
+.cat .num { font-family:'Lora',serif; font-size:28px; font-weight:700; }
+.cat:nth-child(1) .num { color:var(--accent); }
+.cat:nth-child(2) .num { color:var(--accent2); }
+.cat:nth-child(3) .num { color:var(--accent3); }
+.cat:nth-child(4) .num { color:var(--accent4); }
+.cat:nth-child(5) .num { color:var(--accent); }
+.cat:nth-child(6) .num { color:var(--text2); }
+
+.tl-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; }
+.tl-bars { display:flex; align-items:flex-end; gap:8px; height:100px; }
+.tl-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.tl-col .bar { width:100%; border-radius:6px 6px 0 0; background:var(--accent); min-height:4px; opacity:0.7; }
+.tl-col:hover .bar { opacity:1; }
+.tl-col .day { font-size:10px; color:var(--text3); margin-top:8px; }
+
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.proj { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.proj h3 { font-family:'Lora',serif; font-size:18px; font-weight:600; margin-bottom:4px; }
+.proj .meta { font-size:12px; color:var(--text2); }
+
+.tool-list { display:flex; flex-direction:column; gap:8px; }
+.tool { display:flex; align-items:center; gap:16px; }
+.tool .tname { font-size:14px; font-weight:500; width:60px; }
+.tool .tbar { flex:1; height:10px; background:var(--organic); border-radius:5px; overflow:hidden; }
+.tool .tfill { height:100%; border-radius:5px; background:var(--accent); }
+.tool .tcount { font-size:13px; color:var(--text2); width:50px; text-align:right; }
+
+footer { padding:24px 0; text-align:center; font-family:'Lora',serif; font-size:12px; color:var(--text3); border-top:1px solid var(--border); margin-top:56px; }
+</style>
+</head>
+<body>
+<div class="leaf leaf-1"></div>
+<div class="leaf leaf-2"></div>
+<div class="content">
+<section class="hero"><div class="hero-label">NoEffortWasted</div><h1 class="hero-title">寸功<em>不废</em></h1><p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p></section>
+
+<div class="stats">
+  <div class="stat"><div class="val">40</div><div class="lbl">会话</div></div>
+  <div class="stat"><div class="val">30,372</div><div class="lbl">消息</div></div>
+  <div class="stat"><div class="val">9,505</div><div class="lbl">工具调用</div></div>
+  <div class="stat"><div class="val">74h</div><div class="lbl">投入时间</div></div>
+</div>
+
+<div class="section"><h2>六维分类</h2><div class="cat-grid">
+  <div class="cat"><div class="name">Core</div><div class="cn">核心交互</div><div class="num">4,956</div></div>
+  <div class="cat"><div class="name">Tools</div><div class="cn">工具使用</div><div class="num">3,812</div></div>
+  <div class="cat"><div class="name">Skills</div><div class="cn">技能调用</div><div class="num">428</div></div>
+  <div class="cat"><div class="name">Memory</div><div class="cn">记忆管理</div><div class="num">186</div></div>
+  <div class="cat"><div class="name">Hooks</div><div class="cn">钩子事件</div><div class="num">94</div></div>
+  <div class="cat"><div class="name">Prompts</div><div class="cn">提示词工程</div><div class="num">29</div></div>
+</div></div>
+
+<div class="section"><h2>每日投入</h2><div class="tl-card"><div class="tl-bars">
+  <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+  <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+  <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+  <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+  <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+  <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+  <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+  <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+</div></div></div>
+
+<div class="section"><h2>项目履历</h2><div class="proj-grid">
+  <div class="proj"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 74h · 05-13 → 05-20</div></div>
+  <div class="proj"><h3>StarYi</h3><div class="meta">18 sessions · 32h · 05-08 → 05-12</div></div>
+  <div class="proj"><h3>MetaVault</h3><div class="meta">12 sessions · 18h · 04-28 → 05-07</div></div>
+  <div class="proj"><h3>OfferManager</h3><div class="meta">8 sessions · 9h · 04-25 → 04-27</div></div>
+</div></div>
+
+<div class="section"><h2>工具排行</h2><div class="tool-list">
+  <div class="tool"><span class="tname">Bash</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+  <div class="tool"><span class="tname">Read</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+  <div class="tool"><span class="tname">Edit</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+  <div class="tool"><span class="tname">Write</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+  <div class="tool"><span class="tname">Grep</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+  <div class="tool"><span class="tname">Glob</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+  <div class="tool"><span class="tname">Agent</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+</div></div>
+
+<footer>NoEffortWasted · 寸功不废</footer>
+</div>
+</body></html>

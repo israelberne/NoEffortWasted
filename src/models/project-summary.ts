@@ -11,8 +11,10 @@ export interface ProjectSummary {
   messageCount: number;
   /** 总工具调用数 */
   toolCallCount: number;
-  /** 总投入时间（毫秒） */
+  /** 总投入时间（毫秒）— AI active time */
   totalDurationMs: number;
+  /** 挂钟时长（毫秒）— wall-clock span */
+  wallClockMs: number;
   /** 核心任务列表 */
   coreTasks: string[];
   /** 遇到并解决的问题数 */
@@ -34,12 +36,14 @@ export interface Portfolio {
   totalToolCalls: number;
   /** 活跃项目数 */
   totalProjects: number;
-  /** 累计投入时间（毫秒） */
+  /** 累计投入时间（毫秒）— AI active time */
   totalDurationMs: number;
+  /** 累计挂钟时长（毫秒） */
+  wallClockMs: number;
   /** 项目列表 */
   projects: ProjectSummary[];
   /** 工具使用统计 */
   toolStats: Record<string, number>;
   /** 每日投入时间线 */
-  dailyTimeline: { date: string; durationMs: number; sessionCount: number }[];
+  dailyTimeline: { date: string; durationMs: number; wallClockMs: number; sessionCount: number }[];
 }

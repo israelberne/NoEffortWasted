@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 深色科技 SaaS 风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #09090b;
+  --surface: #18181b;
+  --surface2: #27272a;
+  --border: #3f3f46;
+  --text: #fafafa;
+  --text2: #a1a1aa;
+  --text3: #71717a;
+  --accent: #22d3ee;
+  --accent2: #06b6d4;
+  --green: #4ade80;
+  --red: #f87171;
+  --yellow: #fbbf24;
+  --purple: #a78bfa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Geist', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Sidebar + Main ── */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .logo {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar .logo .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar nav a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text2);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar nav a:hover { background: var(--surface2); color: var(--text); }
+.sidebar nav a.active { background: var(--surface2); color: var(--accent); }
+
+.sidebar nav a .icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--text3);
+  opacity: 0.5;
+}
+
+.sidebar nav a.active .icon { background: var(--accent); opacity: 1; }
+
+.main {
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* ── Header ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.page-header .badge {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  background: rgba(34,211,238,0.1);
+  border: 1px solid rgba(34,211,238,0.2);
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat-card .stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.stat-card .stat-trend {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.stat-card .stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-card:nth-child(1) .stat-value { color: var(--accent); }
+.stat-card:nth-child(2) .stat-value { color: var(--text); }
+.stat-card:nth-child(3) .stat-value { color: var(--green); }
+.stat-card:nth-child(4) .stat-value { color: var(--yellow); }
+
+/* ── Charts Row ── */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.chart-card .chart-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* ── Category Chart ── */
+.cat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cat-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cat-bar-item .cat-name {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  width: 70px;
+  color: var(--text2);
+}
+
+.cat-bar-item .cat-track {
+  flex: 1;
+  height: 24px;
+  background: var(--surface2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cat-bar-item .cat-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+}
+
+.cat-bar-item:nth-child(1) .cat-fill { background: var(--accent); width: 100%; }
+.cat-bar-item:nth-child(2) .cat-fill { background: var(--green); width: 77%; }
+.cat-bar-item:nth-child(3) .cat-fill { background: var(--purple); width: 9%; }
+.cat-bar-item:nth-child(4) .cat-fill { background: var(--yellow); width: 4%; }
+.cat-bar-item:nth-child(5) .cat-fill { background: var(--red); width: 2%; }
+.cat-bar-item:nth-child(6) .cat-fill { background: var(--text3); width: 1%; }
+
+/* ── Timeline Chart ── */
+.tl-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 140px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  opacity: 0.6;
+  min-height: 4px;
+}
+
+.tl-col:hover .bar { opacity: 1; }
+
+.tl-col .label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 9px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ── Table ── */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 32px;
+}
+
+.table-card .table-title {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+td {
+  font-size: 13px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover td { background: var(--surface2); }
+
+td .name-cell {
+  font-weight: 500;
+}
+
+td .meta-cell {
+  color: var(--text2);
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+}
+
+td .status {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(74,222,128,0.1);
+  color: var(--green);
+  border: 1px solid rgba(74,222,128,0.2);
+}
+
+/* ── Footer ── */
+footer {
+  padding: 16px 0;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo"><div class="dot"></div>NEW</div>
+    <nav>
+      <a class="active"><div class="icon"></div>Dashboard</a>
+      <a><div class="icon"></div>Sessions</a>
+      <a><div class="icon"></div>Projects</a>
+      <a><div class="icon"></div>Timeline</a>
+      <a><div class="icon"></div>Settings</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="page-header">
+      <h1>寸功不废 Dashboard</h1>
+      <div class="badge">v0.1.0 · 40 sessions</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-header"><span class="stat-label">Sessions</span><span class="stat-trend">+12%</span></div>
+        <div class="stat-value">40</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header"><span class="stat-label">Messages</span><span class="stat-trend">+8%</span></div>
+        <div class="stat-value">30,372</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header"><span class="stat-label">Tool Calls</span><span class="stat-trend">+15%</span></div>
+        <div class="stat-value">9,505</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header"><span class="stat-label">Duration</span><span class="stat-trend">+3h</span></div>
+        <div class="stat-value">74h 11m</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">Classification Distribution</div>
+        <div class="cat-bars">
+          <div class="cat-bar-item"><span class="cat-name">Core</span><span class="cat-track"><span class="cat-fill">4,956</span></span></div>
+          <div class="cat-bar-item"><span class="cat-name">Tools</span><span class="cat-track"><span class="cat-fill">3,812</span></span></div>
+          <div class="cat-bar-item"><span class="cat-name">Skills</span><span class="cat-track"><span class="cat-fill">428</span></span></div>
+          <div class="cat-bar-item"><span class="cat-name">Memory</span><span class="cat-track"><span class="cat-fill">186</span></span></div>
+          <div class="cat-bar-item"><span class="cat-name">Hooks</span><span class="cat-track"><span class="cat-fill">94</span></span></div>
+          <div class="cat-bar-item"><span class="cat-name">Prompts</span><span class="cat-track"><span class="cat-fill">29</span></span></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Daily Investment</div>
+        <div class="tl-chart">
+          <div class="tl-col"><div class="bar" style="height:20%"></div><div class="label">13</div></div>
+          <div class="tl-col"><div class="bar" style="height:55%"></div><div class="label">14</div></div>
+          <div class="tl-col"><div class="bar" style="height:30%"></div><div class="label">15</div></div>
+          <div class="tl-col"><div class="bar" style="height:60%"></div><div class="label">16</div></div>
+          <div class="tl-col"><div class="bar" style="height:45%"></div><div class="label">17</div></div>
+          <div class="tl-col"><div class="bar" style="height:72%"></div><div class="label">18</div></div>
+          <div class="tl-col"><div class="bar" style="height:100%"></div><div class="label">19</div></div>
+          <div class="tl-col"><div class="bar" style="height:85%"></div><div class="label">20</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Table -->
+    <div class="table-card">
+      <div class="table-title">Project Portfolio</div>
+      <table>
+        <thead><tr><th>Project</th><th>Period</th><th>Sessions</th><th>Duration</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="name-cell">NoEffortWasted</td><td class="meta-cell">05-13 → 05-20</td><td>40</td><td>74h 11m</td><td><span class="status">active</span></td></tr>
+          <tr><td class="name-cell">StarYi</td><td class="meta-cell">05-08 → 05-12</td><td>18</td><td>32h 45m</td><td><span class="status">active</span></td></tr>
+          <tr><td class="name-cell">MetaVault</td><td class="meta-cell">04-28 → 05-07</td><td>12</td><td>18h 20m</td><td><span class="status">active</span></td></tr>
+          <tr><td class="name-cell">OfferManager</td><td class="meta-cell">04-25 → 04-27</td><td>8</td><td>9h 30m</td><td><span class="status">active</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tools -->
+    <div class="chart-card" style="margin-bottom:32px">
+      <div class="chart-title">Tool Usage Ranking</div>
+      <div class="cat-bars">
+        <div class="cat-bar-item"><span class="cat-name">Bash</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:100%">3,241</span></span></div>
+        <div class="cat-bar-item"><span class="cat-name">Read</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:72%">2,332</span></span></div>
+        <div class="cat-bar-item"><span class="cat-name">Edit</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:58%">1,880</span></span></div>
+        <div class="cat-bar-item"><span class="cat-name">Write</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:35%">1,133</span></span></div>
+        <div class="cat-bar-item"><span class="cat-name">Grep</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:22%">712</span></span></div>
+        <div class="cat-bar-item"><span class="cat-name">Glob</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:12%">389</span></span></div>
+        <div class="cat-bar-item"><span class="cat-name">Agent</span><span class="cat-track"><span class="cat-fill" style="background:var(--accent);width:8%">258</span></span></div>
+      </div>
+    </div>
+
+    <footer>NoEffortWasted · 寸功不废 · AI Coding Practice Tracker</footer>
+  </main>
+</div>
+
+</body>
+</html>

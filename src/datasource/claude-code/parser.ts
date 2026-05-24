@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as readline from 'readline';
 import {
-  JsonlLine, UserLine, AssistantLine, SystemLine, AiTitleLine,
+  JsonlLine, UserLine, AssistantLine, SystemLine, AiTitleLine, AttachmentLine,
   ContentBlock, ToolUseBlock,
 } from './types';
 import { SessionFile } from './types';
@@ -60,8 +60,15 @@ export class Parser {
         case 'ai-title':
           title = (jsonLine as AiTitleLine).aiTitle;
           break;
+        case 'attachment':
+          this.parseAttachmentLine(jsonLine as AttachmentLine, file, messages);
+          break;
       }
     }
+
+    const wallClockMs = (startTime && endTime)
+      ? new Date(endTime).getTime() - new Date(startTime).getTime()
+      : 0;
 
     return {
       id: file.sessionId,
@@ -72,6 +79,7 @@ export class Parser {
       messages,
       toolCalls,
       totalDurationMs,
+      wallClockMs,
       dataSource: 'claude-code',
     };
   }
@@ -150,6 +158,19 @@ export class Parser {
       systemSubtype: line.subtype,
       isError,
       errorMessage: isError ? line.error?.message : undefined,
+      projectPath: file.projectPath,
+    });
+  }
+
+  /** 解析 attachment 消息（用户粘贴的图片/文件） */
+  private parseAttachmentLine(line: AttachmentLine, file: SessionFile, messages: Message[]): void {
+    const attType = line.attachment?.type || 'unknown';
+    messages.push({
+      id: line.uuid || `${file.sessionId}-att-${messages.length}`,
+      sessionId: file.sessionId,
+      type: MessageType.User,
+      timestamp: line.timestamp,
+      content: `[附件: ${attType}]`,
       projectPath: file.projectPath,
     });
   }

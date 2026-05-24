@@ -1,5 +1,8 @@
 node_modules/
 dist/
 output/
+.claude/
+/test_tools*.py
+tsconfig.test.json
 *.js.map
 .env

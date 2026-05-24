@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 瑞士国际主义风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;700;900&family=Space+Grotesk:wght@300;400;700&display=swap');
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #111111;
+  --text2: #666666;
+  --text3: #999999;
+  --ikb: #002fa7;
+  --lemon-yellow: #fff44f;
+  --lemon-green: #a8e10c;
+  --safety-orange: #ff6600;
+  --grid: #e0e0e0;
+  --dot: #cccccc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--ikb); color: #fff; }
+
+/* ── Grid Background ── */
+.grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.content { position: relative; z-index: 1; }
+
+/* ── Header ── */
+header {
+  border-bottom: 3px solid var(--text);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+
+header .logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+header .logo span { color: var(--ikb); }
+
+header nav {
+  display: flex;
+  gap: 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+header nav span {
+  cursor: pointer;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+header nav span:hover { border-bottom-color: var(--ikb); }
+
+/* ── Hero ── */
+.hero {
+  padding: 80px 32px;
+  border-bottom: 3px solid var(--text);
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: clamp(64px, 10vw, 140px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.hero-title .line2 {
+  color: var(--ikb);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text2);
+  margin-top: 32px;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.hero-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: var(--text);
+}
+
+.hero-stat {
+  background: var(--surface);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-stat .num {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero-stat .label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+.hero-stat:nth-child(1) .num { color: var(--ikb); }
+.hero-stat:nth-child(2) .num { color: var(--safety-orange); }
+.hero-stat:nth-child(3) .num { color: var(--lemon-green); }
+.hero-stat:nth-child(4) .num { color: var(--lemon-yellow); }
+
+/* ── Categories ── */
+.cat-section {
+  padding: 0;
+  border-bottom: 3px solid var(--text);
+}
+
+.cat-header {
+  padding: 32px;
+  background: var(--ikb);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cat-header h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cat-header .total {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  background: var(--text);
+}
+
+.cat-cell {
+  background: var(--surface);
+  padding: 32px 20px;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.cat-cell:hover { background: #f0f0f0; }
+
+.cat-cell .cat-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.cat-cell .cat-num {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.cat-cell .cat-bar {
+  margin-top: 16px;
+  height: 4px;
+  background: #eee;
+  position: relative;
+}
+
+.cat-cell .cat-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--w);
+}
+
+.cat-cell:nth-child(1) .cat-name { color: var(--ikb); }
+.cat-cell:nth-child(1) .cat-bar::after { background: var(--ikb); }
+.cat-cell:nth-child(2) .cat-name { color: var(--safety-orange); }
+.cat-cell:nth-child(2) .cat-bar::after { background: var(--safety-orange); }
+.cat-cell:nth-child(3) .cat-name { color: var(--lemon-green); }
+.cat-cell:nth-child(3) .cat-bar::after { background: var(--lemon-green); }
+.cat-cell:nth-child(4) .cat-name { color: var(--lemon-yellow); }
+.cat-cell:nth-child(4) .cat-bar::after { background: var(--lemon-yellow); }
+.cat-cell:nth-child(5) .cat-name { color: var(--ikb); }
+.cat-cell:nth-child(5) .cat-bar::after { background: var(--ikb); }
+.cat-cell:nth-child(6) .cat-name { color: var(--safety-orange); }
+.cat-cell:nth-child(6) .cat-bar::after { background: var(--safety-orange); }
+
+/* ── Timeline ── */
+.tl-section {
+  border-bottom: 3px solid var(--text);
+}
+
+.tl-header {
+  padding: 32px;
+  background: var(--lemon-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tl-header h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tl-header .range {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.tl-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 160px;
+  gap: 3px;
+  background: var(--text);
+  padding: 0;
+}
+
+.tl-col {
+  flex: 1;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 4px 12px;
+}
+
+.tl-col .bar {
+  width: 100%;
+  background: var(--ikb);
+  min-height: 4px;
+  transition: background 0.2s;
+}
+
+.tl-col:hover .bar { background: var(--safety-orange); }
+
+.tl-col .day {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ── Projects ── */
+.proj-section {
+  border-bottom: 3px solid var(--text);
+}
+
+.proj-header {
+  padding: 32px;
+  background: var(--lemon-green);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.proj-header h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.proj-header .count {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.proj-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: var(--text);
+}
+
+.proj-item {
+  background: var(--surface);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.proj-item .proj-idx {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text3);
+}
+
+.proj-item:nth-child(1) .proj-idx { color: var(--ikb); }
+.proj-item:nth-child(2) .proj-idx { color: var(--safety-orange); }
+.proj-item:nth-child(3) .proj-idx { color: var(--lemon-green); }
+.proj-item:nth-child(4) .proj-idx { color: var(--lemon-yellow); }
+
+.proj-item .proj-name {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.proj-item .proj-meta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* ── Tools ── */
+.tools-section {
+  border-bottom: 3px solid var(--text);
+}
+
+.tools-header {
+  padding: 32px;
+  background: var(--safety-orange);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tools-header h2 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tools-header .total {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.tools-list {
+  padding: 0;
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--grid);
+  gap: 16px;
+  transition: background 0.2s;
+}
+
+.tool-row:hover { background: #f5f5f5; }
+
+.tool-row .rank {
+  font-size: 14px;
+  font-weight: 900;
+  width: 24px;
+  color: var(--text3);
+}
+
+.tool-row:nth-child(1) .rank { color: var(--ikb); }
+.tool-row:nth-child(2) .rank { color: var(--safety-orange); }
+.tool-row:nth-child(3) .rank { color: var(--lemon-green); }
+
+.tool-row .tname {
+  font-size: 14px;
+  font-weight: 700;
+  width: 80px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tool-row .tbar {
+  flex: 1;
+  height: 12px;
+  background: #eee;
+  position: relative;
+}
+
+.tool-row .tbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--w);
+  background: var(--ikb);
+}
+
+.tool-row:nth-child(2) .tbar::after { background: var(--safety-orange); }
+.tool-row:nth-child(3) .tbar::after { background: var(--lemon-green); }
+.tool-row:nth-child(4) .tbar::after { background: var(--lemon-yellow); }
+
+.tool-row .tcount {
+  font-size: 14px;
+  font-weight: 900;
+  width: 60px;
+  text-align: right;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 32px;
+  background: var(--text);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer .left {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+footer .right {
+  font-size: 11px;
+  font-weight: 300;
+  color: #666;
+}
+
+/* ── Animations ── */
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.hero-left { animation: slideUp 0.6s ease both; }
+.hero-right { animation: slideUp 0.6s ease 0.2s both; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="content">
+<!-- Header -->
+<header>
+  <div class="logo">NEW<span>.</span></div>
+  <nav>
+    <span>Overview</span>
+    <span>Categories</span>
+    <span>Timeline</span>
+    <span>Projects</span>
+    <span>Tools</span>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="hero-title">
+      寸功
+      <span class="line2">不废</span>
+    </h1>
+    <p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="num">40</div>
+      <div class="label">Sessions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">30,372</div>
+      <div class="label">Messages</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">9,505</div>
+      <div class="label">Tool Calls</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">74h</div>
+      <div class="label">Duration</div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="cat-section">
+  <div class="cat-header">
+    <h2>Classification / 六维分类</h2>
+    <div class="total">9,505</div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-cell">
+      <div class="cat-name">Core</div>
+      <div class="cat-num">4,956</div>
+      <div class="cat-bar" style="--w:100%"></div>
+    </div>
+    <div class="cat-cell">
+      <div class="cat-name">Tools</div>
+      <div class="cat-num">3,812</div>
+      <div class="cat-bar" style="--w:77%"></div>
+    </div>
+    <div class="cat-cell">
+      <div class="cat-name">Skills</div>
+      <div class="cat-num">428</div>
+      <div class="cat-bar" style="--w:9%"></div>
+    </div>
+    <div class="cat-cell">
+      <div class="cat-name">Memory</div>
+      <div class="cat-num">186</div>
+      <div class="cat-bar" style="--w:4%"></div>
+    </div>
+    <div class="cat-cell">
+      <div class="cat-name">Hooks</div>
+      <div class="cat-num">94</div>
+      <div class="cat-bar" style="--w:2%"></div>
+    </div>
+    <div class="cat-cell">
+      <div class="cat-name">Prompts</div>
+      <div class="cat-num">29</div>
+      <div class="cat-bar" style="--w:1%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="tl-section">
+  <div class="tl-header">
+    <h2>Daily Investment / 每日投入</h2>
+    <div class="range">05.13 — 05.20</div>
+  </div>
+  <div class="tl-chart">
+    <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+    <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+    <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+    <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+    <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+    <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+    <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+    <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="proj-section">
+  <div class="proj-header">
+    <h2>Projects / 项目履历</h2>
+    <div class="count">4</div>
+  </div>
+  <div class="proj-list">
+    <div class="proj-item">
+      <div class="proj-idx">01</div>
+      <div>
+        <div class="proj-name">NoEffortWasted</div>
+        <div class="proj-meta">40 SESSIONS · 74H · 05.13—05.20</div>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-idx">02</div>
+      <div>
+        <div class="proj-name">StarYi</div>
+        <div class="proj-meta">18 SESSIONS · 32H · 05.08—05.12</div>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-idx">03</div>
+      <div>
+        <div class="proj-name">MetaVault</div>
+        <div class="proj-meta">12 SESSIONS · 18H · 04.28—05.07</div>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-idx">04</div>
+      <div>
+        <div class="proj-name">OfferManager</div>
+        <div class="proj-meta">8 SESSIONS · 9H · 04.25—04.27</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools -->
+<section class="tools-section">
+  <div class="tools-header">
+    <h2>Tool Usage / 工具排行</h2>
+    <div class="total">9,505</div>
+  </div>
+  <div class="tools-list">
+    <div class="tool-row"><span class="rank">01</span><span class="tname">Bash</span><span class="tbar" style="--w:100%"></span><span class="tcount">3,241</span></div>
+    <div class="tool-row"><span class="rank">02</span><span class="tname">Read</span><span class="tbar" style="--w:72%"></span><span class="tcount">2,332</span></div>
+    <div class="tool-row"><span class="rank">03</span><span class="tname">Edit</span><span class="tbar" style="--w:58%"></span><span class="tcount">1,880</span></div>
+    <div class="tool-row"><span class="rank">04</span><span class="tname">Write</span><span class="tbar" style="--w:35%"></span><span class="tcount">1,133</span></div>
+    <div class="tool-row"><span class="rank">05</span><span class="tname">Grep</span><span class="tbar" style="--w:22%"></span><span class="tcount">712</span></div>
+    <div class="tool-row"><span class="rank">06</span><span class="tname">Glob</span><span class="tbar" style="--w:12%"></span><span class="tcount">389</span></div>
+    <div class="tool-row"><span class="rank">07</span><span class="tname">Agent</span><span class="tbar" style="--w:8%"></span><span class="tcount">258</span></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="left">NoEffortWasted · 寸功不废</div>
+  <div class="right">AI Coding Practice Tracker & Portfolio Generator</div>
+</footer>
+
+</div>
+</body>
+</html>

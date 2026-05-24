@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — Bento 卡片风 V3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root { --bg:#f8f7f4; --card:#fff; --text:#1a1a1a; --text2:#6b6b6b; --text3:#a3a3a3; --orange:#e8590c; --red:#e03131; --blue:#1971c2; --green:#2f9e44; --border:#e9e6df; --shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.03); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+/* ── Top Nav ── */
+.topnav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(248,247,244,0.82);
+  backdrop-filter:blur(16px) saturate(1.6);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;
+}
+.topnav-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.topnav-brand { font-weight:800; font-size:16px; letter-spacing:-0.02em; display:flex; align-items:center; gap:8px; }
+.topnav-brand .dot { width:8px; height:8px; border-radius:50%; background:var(--orange); }
+.topnav-links { display:flex; gap:4px; }
+.topnav-links a { text-decoration:none; color:var(--text2); font-size:13px; font-weight:500; padding:6px 14px; border-radius:8px; transition:all 0.2s; }
+.topnav-links a:hover { color:var(--text); background:rgba(0,0,0,0.04); }
+.topnav-links a.active { color:var(--text); background:var(--card); box-shadow:var(--shadow); }
+
+/* ── Bento Grid ── */
+.bento { max-width:1100px; margin:0 auto; padding:32px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:var(--shadow); }
+.card h2 { font-size:13px; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:16px; }
+
+/* Hero */
+.hero { grid-column:1/-1; padding:40px 32px; }
+.hero-title { font-size:clamp(36px,5vw,56px); font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:8px; }
+.hero-title em { font-style:normal; color:var(--orange); }
+.hero-sub { font-size:15px; color:var(--text2); max-width:420px; line-height:1.7; }
+
+/* Stats */
+.stat { text-align:center; padding:28px 20px; }
+.stat .val { font-family:'JetBrains Mono',monospace; font-size:32px; font-weight:600; line-height:1; margin-bottom:6px; }
+.stat:nth-child(2) .val { color:var(--orange); }
+.stat:nth-child(3) .val { color:var(--blue); }
+.stat:nth-child(4) .val { color:var(--green); }
+.stat:nth-child(5) .val { color:var(--red); }
+.stat .lbl { font-size:12px; color:var(--text3); }
+
+/* Categories - span 2 cols */
+.categories { grid-column:span 2; }
+.cat-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.cat { padding:14px; border-radius:10px; background:var(--bg); }
+.cat .name { font-size:12px; font-weight:600; margin-bottom:2px; }
+.cat .cn { font-size:10px; color:var(--text3); margin-bottom:6px; }
+.cat .num { font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:600; }
+.cat:nth-child(1) .num { color:var(--orange); }
+.cat:nth-child(2) .num { color:var(--blue); }
+.cat:nth-child(3) .num { color:var(--green); }
+.cat:nth-child(4) .num { color:var(--red); }
+.cat:nth-child(5) .num { color:var(--orange); }
+.cat:nth-child(6) .num { color:var(--text3); }
+
+/* Timeline - span 2 cols, same row as categories */
+.timeline { grid-column:span 2; display:flex; flex-direction:column; }
+.timeline .tl-bars { flex:1; display:flex; align-items:flex-end; gap:10px; }
+.tl-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative; }
+.tl-col .bar { width:100%; border-radius:6px 6px 0 0; background:var(--orange); min-height:4px; opacity:0.7; transition:opacity 0.2s; }
+.tl-col:hover .bar { opacity:1; }
+.tl-col .day { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text3); margin-top:10px; }
+.tl-tip {
+  position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  background:var(--text); color:#fff; font-family:'JetBrains Mono',monospace; font-size:12px;
+  padding:4px 10px; border-radius:6px; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity 0.2s;
+}
+.tl-tip::after {
+  content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  border:5px solid transparent; border-top-color:var(--text);
+}
+.tl-col:hover .tl-tip { opacity:1; }
+
+/* Projects - span 2 cols */
+.projects { grid-column:span 2; }
+.proj-list { display:flex; flex-direction:column; gap:10px; }
+.proj { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-radius:10px; background:var(--bg); }
+.proj .info h3 { font-size:14px; font-weight:600; margin-bottom:2px; }
+.proj .info .meta { font-size:12px; color:var(--text3); }
+.proj .dur { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:500; color:var(--text2); }
+
+/* Tools - span 2 cols, same row as projects */
+.tools { grid-column:span 2; display:flex; flex-direction:column; }
+.tool-list { flex:1; display:flex; flex-direction:column; gap:10px; }
+.tool { display:flex; align-items:baseline; gap:14px; }
+.tool .tname { font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; width:56px; }
+.tool .hbar-wrap { flex:1; position:relative; padding-top:16px; }
+.tool .hbar { height:24px; background:var(--bg); border-radius:6px; overflow:hidden; }
+.tool .hfill { height:100%; border-radius:6px; min-width:4px; background:var(--orange); opacity:0.7; transition:opacity 0.2s; }
+.tool:hover .hfill { opacity:1; }
+.tool .hpct {
+  position:absolute; top:0; font-family:'JetBrains Mono',monospace; font-size:11px;
+  color:var(--text3); transition:color 0.2s;
+}
+.tool:hover .hpct { color:var(--text); }
+.tool .tcount { font-family:'JetBrains Mono',monospace; font-size:13px; white-space:nowrap; }
+.tool.top3 .tname { color:var(--orange); }
+.tool.top3 .hfill { background:var(--orange); }
+.tool.top3 .tcount { color:var(--orange); }
+.tool.top3 .hpct { color:var(--orange); }
+.tool.top3:hover .hpct { color:var(--orange); }
+
+footer { grid-column:1/-1; text-align:center; padding:24px; font-size:12px; color:var(--text3); border-top:1px solid var(--border); margin-top:16px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand"><span class="dot"></span>寸功不废 NoEffortWasted</div>
+    <div class="topnav-links">
+      <a href="#" class="active">总览</a>
+      <a href="#">分类</a>
+      <a href="#">时间线</a>
+      <a href="#">项目</a>
+    </div>
+  </div>
+</nav>
+
+<div class="bento">
+
+<!-- Hero -->
+<div class="card hero">
+  <h1 class="hero-title">寸功<em>不废</em></h1>
+  <p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。<br>每一份努力都沉淀为新成果。</p>
+</div>
+
+<!-- Stats -->
+<div class="card stat"><div class="val">40</div><div class="lbl">会话</div></div>
+<div class="card stat"><div class="val">30,372</div><div class="lbl">消息</div></div>
+<div class="card stat"><div class="val">9,505</div><div class="lbl">工具调用</div></div>
+<div class="card stat"><div class="val">74h</div><div class="lbl">投入时间</div></div>
+
+<!-- Categories (left half) -->
+<div class="card categories">
+  <h2>六维分类</h2>
+  <div class="cat-grid">
+    <div class="cat"><div class="name">Core</div><div class="cn">核心交互</div><div class="num">4,956</div></div>
+    <div class="cat"><div class="name">Tools</div><div class="cn">工具使用</div><div class="num">3,812</div></div>
+    <div class="cat"><div class="name">Skills</div><div class="cn">技能调用</div><div class="num">428</div></div>
+    <div class="cat"><div class="name">Memory</div><div class="cn">记忆管理</div><div class="num">186</div></div>
+    <div class="cat"><div class="name">Hooks</div><div class="cn">钩子事件</div><div class="num">94</div></div>
+    <div class="cat"><div class="name">Prompts</div><div class="cn">提示词工程</div><div class="num">29</div></div>
+  </div>
+</div>
+
+<!-- Timeline (right half, same row) -->
+<div class="card timeline">
+  <h2>每日投入</h2>
+  <div class="tl-bars">
+    <div class="tl-col"><div class="bar" style="height:20%"></div><div class="tl-tip">1h 30m</div><div class="day">13</div></div>
+    <div class="tl-col"><div class="bar" style="height:55%"></div><div class="tl-tip">4h 06m</div><div class="day">14</div></div>
+    <div class="tl-col"><div class="bar" style="height:30%"></div><div class="tl-tip">2h 15m</div><div class="day">15</div></div>
+    <div class="tl-col"><div class="bar" style="height:60%"></div><div class="tl-tip">4h 30m</div><div class="day">16</div></div>
+    <div class="tl-col"><div class="bar" style="height:45%"></div><div class="tl-tip">3h 21m</div><div class="day">17</div></div>
+    <div class="tl-col"><div class="bar" style="height:72%"></div><div class="tl-tip">5h 24m</div><div class="day">18</div></div>
+    <div class="tl-col"><div class="bar" style="height:100%"></div><div class="tl-tip">7h 28m</div><div class="day">19</div></div>
+    <div class="tl-col"><div class="bar" style="height:85%"></div><div class="tl-tip">6h 22m</div><div class="day">20</div></div>
+  </div>
+</div>
+
+<!-- Projects (left half) -->
+<div class="card projects">
+  <h2>项目履历</h2>
+  <div class="proj-list">
+    <div class="proj"><div class="info"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 05-13 → 05-20</div></div><div class="dur">74h</div></div>
+    <div class="proj"><div class="info"><h3>StarYi</h3><div class="meta">18 sessions · 05-08 → 05-12</div></div><div class="dur">32h</div></div>
+    <div class="proj"><div class="info"><h3>MetaVault</h3><div class="meta">12 sessions · 04-28 → 05-07</div></div><div class="dur">18h</div></div>
+    <div class="proj"><div class="info"><h3>OfferManager</h3><div class="meta">8 sessions · 04-25 → 04-27</div></div><div class="dur">9h</div></div>
+  </div>
+</div>
+
+<!-- Tools (right half, same row) -->
+<div class="card tools">
+  <h2>工具排行</h2>
+  <div class="tool-list">
+    <div class="tool top3"><span class="tname">Bash</span><span class="hbar-wrap"><span class="hpct" style="left:34.1%">34.1%</span><span class="hbar"><span class="hfill" style="width:34.1%"></span></span></span><span class="tcount">3,241</span></div>
+    <div class="tool top3"><span class="tname">Read</span><span class="hbar-wrap"><span class="hpct" style="left:24.5%">24.5%</span><span class="hbar"><span class="hfill" style="width:24.5%"></span></span></span><span class="tcount">2,332</span></div>
+    <div class="tool top3"><span class="tname">Edit</span><span class="hbar-wrap"><span class="hpct" style="left:19.7%">19.7%</span><span class="hbar"><span class="hfill" style="width:19.7%"></span></span></span><span class="tcount">1,880</span></div>
+    <div class="tool"><span class="tname">Write</span><span class="hbar-wrap"><span class="hpct" style="left:11.9%">11.9%</span><span class="hbar"><span class="hfill" style="width:11.9%;background:var(--red)"></span></span></span><span class="tcount">1,133</span></div>
+    <div class="tool"><span class="tname">Grep</span><span class="hbar-wrap"><span class="hpct" style="left:7.5%">7.5%</span><span class="hbar"><span class="hfill" style="width:7.5%;background:var(--blue)"></span></span></span><span class="tcount">712</span></div>
+    <div class="tool"><span class="tname">Glob</span><span class="hbar-wrap"><span class="hpct" style="left:4.1%">4.1%</span><span class="hbar"><span class="hfill" style="width:4.1%;background:var(--green)"></span></span></span><span class="tcount">389</span></div>
+    <div class="tool"><span class="tname">Agent</span><span class="hbar-wrap"><span class="hpct" style="left:2.7%">2.7%</span><span class="hbar"><span class="hfill" style="width:2.7%;background:var(--text3)"></span></span></span><span class="tcount">258</span></div>
+  </div>
+</div>
+
+<footer>NoEffortWasted · 寸功不废</footer>
+</div>
+</body></html>

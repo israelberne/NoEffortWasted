@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 数据可视化风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #484f58;
+  --green: #3fb950;
+  --blue: #58a6ff;
+  --purple: #bc8cff;
+  --orange: #d29922;
+  --red: #f85149;
+  --cyan: #39d353;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+header .logo span { color: var(--green); }
+
+header .controls {
+  display: flex;
+  gap: 8px;
+}
+
+header .controls button {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Barlow', sans-serif;
+}
+
+header .controls button.active {
+  background: var(--green);
+  color: #000;
+  border-color: var(--green);
+  font-weight: 600;
+}
+
+/* ── Dashboard Grid ── */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  padding: 24px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+.panel-badge {
+  font-size: 10px;
+  color: var(--green);
+  background: rgba(63,185,80,0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* ── Stat Panels ── */
+.panel.stat { text-align: center; }
+
+.stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+
+.panel:nth-child(1) .stat-value { color: var(--green); }
+.panel:nth-child(2) .stat-value { color: var(--blue); }
+.panel:nth-child(3) .stat-value { color: var(--purple); }
+.panel:nth-child(4) .stat-value { color: var(--orange); }
+
+/* ── Contribution Graph ── */
+.panel.contribution { grid-column: span 3; }
+
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  height: 140px;
+}
+
+.contrib-cell {
+  border-radius: 2px;
+  background: var(--surface2);
+  transition: background 0.2s;
+}
+
+.contrib-cell.l1 { background: rgba(63,185,80,0.2); }
+.contrib-cell.l2 { background: rgba(63,185,80,0.4); }
+.contrib-cell.l3 { background: rgba(63,185,80,0.6); }
+.contrib-cell.l4 { background: var(--green); }
+
+/* ── Category Radar ── */
+.panel.cat-radar { grid-column: span 2; }
+
+.radar-chart {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-svg {
+  width: 200px;
+  height: 200px;
+}
+
+/* ── Category Bars ── */
+.cat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cat-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cat-bar-item .cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cat-bar-item .cat-name {
+  font-size: 12px;
+  width: 60px;
+  color: var(--text2);
+}
+
+.cat-bar-item .cat-track {
+  flex: 1;
+  height: 20px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cat-bar-item .cat-fill {
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+}
+
+.cat-bar-item:nth-child(1) .cat-dot { background: var(--green); }
+.cat-bar-item:nth-child(1) .cat-fill { background: var(--green); width: 100%; }
+.cat-bar-item:nth-child(2) .cat-dot { background: var(--blue); }
+.cat-bar-item:nth-child(2) .cat-fill { background: var(--blue); width: 77%; }
+.cat-bar-item:nth-child(3) .cat-dot { background: var(--purple); }
+.cat-bar-item:nth-child(3) .cat-fill { background: var(--purple); width: 9%; }
+.cat-bar-item:nth-child(4) .cat-dot { background: var(--orange); }
+.cat-bar-item:nth-child(4) .cat-fill { background: var(--orange); width: 4%; }
+.cat-bar-item:nth-child(5) .cat-dot { background: var(--red); }
+.cat-bar-item:nth-child(5) .cat-fill { background: var(--red); width: 2%; }
+.cat-bar-item:nth-child(6) .cat-dot { background: var(--text3); }
+.cat-bar-item:nth-child(6) .cat-fill { background: var(--text3); width: 1%; }
+
+/* ── Timeline ── */
+.panel.timeline { grid-column: span 3; }
+
+.tl-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 120px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+}
+
+.tl-col:nth-child(1) .bar { height: 20%; background: var(--green); opacity: 0.5; }
+.tl-col:nth-child(2) .bar { height: 55%; background: var(--green); opacity: 0.6; }
+.tl-col:nth-child(3) .bar { height: 30%; background: var(--green); opacity: 0.5; }
+.tl-col:nth-child(4) .bar { height: 60%; background: var(--green); opacity: 0.7; }
+.tl-col:nth-child(5) .bar { height: 45%; background: var(--green); opacity: 0.6; }
+.tl-col:nth-child(6) .bar { height: 72%; background: var(--green); opacity: 0.8; }
+.tl-col:nth-child(7) .bar { height: 100%; background: var(--green); }
+.tl-col:nth-child(8) .bar { height: 85%; background: var(--green); opacity: 0.9; }
+
+.tl-col .label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 6px;
+}
+
+/* ── Projects ── */
+.panel.projects { grid-column: span 2; }
+
+.proj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proj-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-radius: 6px;
+}
+
+.proj-item .proj-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.proj-item .proj-stats {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* ── Tools ── */
+.panel.tools { grid-column: span 1; }
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-item .tname {
+  font-size: 11px;
+  width: 44px;
+  color: var(--text2);
+}
+
+.tool-item .tbar {
+  flex: 1;
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.tool-item .tfill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 1px;
+}
+
+.tool-item .tcount {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  color: var(--text3);
+  width: 36px;
+  text-align: right;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 24px 32px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NEW<span>.</span>analytics</div>
+  <div class="controls">
+    <button>1W</button>
+    <button>1M</button>
+    <button class="active">ALL</button>
+  </div>
+</header>
+
+<div class="dashboard">
+  <!-- Stats -->
+  <div class="panel stat"><div class="stat-value">40</div><div class="stat-label">Sessions</div></div>
+  <div class="panel stat"><div class="stat-value">30,372</div><div class="stat-label">Messages</div></div>
+  <div class="panel stat"><div class="stat-value">9,505</div><div class="stat-label">Tool Calls</div></div>
+
+  <!-- Contribution -->
+  <div class="panel contribution">
+    <div class="panel-header"><span class="panel-title">Activity Heatmap</span><span class="panel-badge">8 days active</span></div>
+    <div class="contrib-grid">
+      <div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div>
+      <div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div>
+      <div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div>
+      <div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l4"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div>
+      <div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div>
+      <div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div>
+      <div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="panel cat-radar">
+    <div class="panel-header"><span class="panel-title">Classification Distribution</span><span class="panel-badge">6 categories</span></div>
+    <div class="cat-bars">
+      <div class="cat-bar-item"><span class="cat-dot"></span><span class="cat-name">Core</span><span class="cat-track"><span class="cat-fill">4,956</span></span></div>
+      <div class="cat-bar-item"><span class="cat-dot"></span><span class="cat-name">Tools</span><span class="cat-track"><span class="cat-fill">3,812</span></span></div>
+      <div class="cat-bar-item"><span class="cat-dot"></span><span class="cat-name">Skills</span><span class="cat-track"><span class="cat-fill">428</span></span></div>
+      <div class="cat-bar-item"><span class="cat-dot"></span><span class="cat-name">Memory</span><span class="cat-track"><span class="cat-fill">186</span></span></div>
+      <div class="cat-bar-item"><span class="cat-dot"></span><span class="cat-name">Hooks</span><span class="cat-track"><span class="cat-fill">94</span></span></div>
+      <div class="cat-bar-item"><span class="cat-dot"></span><span class="cat-name">Prompts</span><span class="cat-track"><span class="cat-fill">29</span></span></div>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="panel tools">
+    <div class="panel-header"><span class="panel-title">Top Tools</span></div>
+    <div class="tool-list">
+      <div class="tool-item"><span class="tname">Bash</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+      <div class="tool-item"><span class="tname">Read</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+      <div class="tool-item"><span class="tname">Edit</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+      <div class="tool-item"><span class="tname">Write</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+      <div class="tool-item"><span class="tname">Grep</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+      <div class="tool-item"><span class="tname">Glob</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+      <div class="tool-item"><span class="tname">Agent</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="panel timeline">
+    <div class="panel-header"><span class="panel-title">Daily Investment Trend</span><span class="panel-badge">74h total</span></div>
+    <div class="tl-chart">
+      <div class="tl-col"><div class="bar"></div><div class="label">05-13</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-14</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-15</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-16</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-17</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-18</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-19</div></div>
+      <div class="tl-col"><div class="bar"></div><div class="label">05-20</div></div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="panel projects">
+    <div class="panel-header"><span class="panel-title">Project Portfolio</span><span class="panel-badge">4 projects</span></div>
+    <div class="proj-list">
+      <div class="proj-item"><span class="proj-name">NoEffortWasted</span><span class="proj-stats">40 sessions · 74h</span></div>
+      <div class="proj-item"><span class="proj-name">StarYi</span><span class="proj-stats">18 sessions · 32h</span></div>
+      <div class="proj-item"><span class="proj-name">MetaVault</span><span class="proj-stats">12 sessions · 18h</span></div>
+      <div class="proj-item"><span class="proj-name">OfferManager</span><span class="proj-stats">8 sessions · 9h</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>NoEffortWasted · 寸功不废 · Analytics Dashboard</footer>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 复古未来主义</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root { --bg:#0a0e17; --surface:rgba(0,255,136,0.04); --text:#e0ffe0; --text2:rgba(0,255,136,0.4); --accent:#00ff88; --accent2:#ff0080; --scan:rgba(0,255,136,0.03); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-serif; -webkit-font-smoothing:antialiased; }
+
+/* Scanlines */
+body::after { content:''; position:fixed; top:0; left:0; right:0; bottom:0; background:repeating-linear-gradient(0deg,transparent,transparent 2px,var(--scan) 2px,var(--scan) 4px); pointer-events:none; z-index:999; }
+
+/* CRT vignette */
+body::before { content:''; position:fixed; top:0; left:0; right:0; bottom:0; background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,0.4) 100%); pointer-events:none; z-index:998; }
+
+.hero { padding:80px 32px; text-align:center; }
+.hero-label { font-family:'Orbitron',sans-serif; font-size:10px; letter-spacing:0.5em; color:var(--accent); margin-bottom:24px; text-shadow:0 0 10px var(--accent); }
+.hero-title { font-family:'Orbitron',sans-serif; font-size:clamp(48px,10vw,120px); font-weight:900; line-height:0.9; letter-spacing:0.05em; text-shadow:0 0 20px var(--accent),0 0 40px var(--accent); }
+.hero-title .glow { color:var(--accent2); text-shadow:0 0 20px var(--accent2),0 0 40px var(--accent2); }
+.hero-sub { font-size:14px; color:var(--text2); max-width:480px; margin:24px auto 0; line-height:1.8; }
+
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; max-width:1000px; margin:0 auto 48px; padding:0 32px; }
+.stat { background:var(--surface); border:1px solid rgba(0,255,136,0.2); padding:32px; text-align:center; }
+.stat .val { font-family:'Orbitron',sans-serif; font-size:40px; font-weight:700; color:var(--accent); text-shadow:0 0 8px var(--accent); }
+.stat .lbl { font-family:'Orbitron',sans-serif; font-size:9px; letter-spacing:0.2em; color:var(--text2); margin-top:8px; }
+
+.cats { max-width:1000px; margin:0 auto 48px; padding:0 32px; }
+.cats h2 { font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:0.3em; color:var(--accent2); text-shadow:0 0 8px var(--accent2); margin-bottom:24px; }
+.cat-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; }
+.cat { background:var(--surface); border:1px solid rgba(0,255,136,0.15); padding:20px 12px; text-align:center; }
+.cat .name { font-family:'Orbitron',sans-serif; font-size:9px; letter-spacing:0.15em; color:var(--text2); margin-bottom:12px; }
+.cat .num { font-family:'Orbitron',sans-serif; font-size:24px; font-weight:700; color:var(--accent); text-shadow:0 0 6px var(--accent); }
+
+.tl { max-width:1000px; margin:0 auto 48px; padding:0 32px; }
+.tl h2 { font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:0.3em; color:var(--accent2); text-shadow:0 0 8px var(--accent2); margin-bottom:24px; }
+.tl-bars { display:flex; align-items:flex-end; gap:4px; height:120px; }
+.tl-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.tl-col .bar { width:100%; background:var(--accent); min-height:4px; box-shadow:0 0 8px var(--accent); }
+.tl-col .day { font-family:'Orbitron',sans-serif; font-size:8px; color:var(--text2); margin-top:6px; }
+
+.projs { max-width:1000px; margin:0 auto 48px; padding:0 32px; }
+.projs h2 { font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:0.3em; color:var(--accent2); text-shadow:0 0 8px var(--accent2); margin-bottom:24px; }
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.proj { background:var(--surface); border:1px solid rgba(0,255,136,0.15); padding:24px; }
+.proj h3 { font-family:'Orbitron',sans-serif; font-size:16px; color:var(--accent); text-shadow:0 0 4px var(--accent); margin-bottom:4px; }
+.proj .meta { font-size:11px; color:var(--text2); }
+
+.tools { max-width:1000px; margin:0 auto; padding:0 32px 80px; }
+.tools h2 { font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:0.3em; color:var(--accent2); text-shadow:0 0 8px var(--accent2); margin-bottom:24px; }
+.tool { display:flex; align-items:center; gap:16px; padding:8px 0; border-bottom:1px solid rgba(0,255,136,0.08); }
+.tool .tname { font-family:'Orbitron',sans-serif; font-size:11px; width:60px; color:var(--text2); }
+.tool .tbar { flex:1; height:6px; background:rgba(0,255,136,0.06); border-radius:1px; overflow:hidden; }
+.tool .tfill { height:100%; background:var(--accent); border-radius:1px; box-shadow:0 0 4px var(--accent); }
+.tool .tcount { font-family:'Orbitron',sans-serif; font-size:11px; color:var(--text2); width:50px; text-align:right; }
+
+footer { padding:24px; text-align:center; font-family:'Orbitron',sans-serif; font-size:9px; letter-spacing:0.3em; color:var(--text2); border-top:1px solid rgba(0,255,136,0.1); }
+</style>
+</head>
+<body>
+<section class="hero"><div class="hero-label">SYSTEM://NOEFFORTWASTED</div><h1 class="hero-title">寸功<span class="glow">不废</span></h1><p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p></section>
+<div class="stats">
+  <div class="stat"><div class="val">40</div><div class="lbl">SESSIONS</div></div>
+  <div class="stat"><div class="val">30,372</div><div class="lbl">MESSAGES</div></div>
+  <div class="stat"><div class="val">9,505</div><div class="lbl">TOOL CALLS</div></div>
+  <div class="stat"><div class="val">74h</div><div class="lbl">DURATION</div></div>
+</div>
+<div class="cats"><h2>// CLASSIFICATION</h2><div class="cat-grid">
+  <div class="cat"><div class="name">CORE</div><div class="num">4,956</div></div>
+  <div class="cat"><div class="name">TOOLS</div><div class="num">3,812</div></div>
+  <div class="cat"><div class="name">SKILLS</div><div class="num">428</div></div>
+  <div class="cat"><div class="name">MEMORY</div><div class="num">186</div></div>
+  <div class="cat"><div class="name">HOOKS</div><div class="num">94</div></div>
+  <div class="cat"><div class="name">PROMPTS</div><div class="num">29</div></div>
+</div></div>
+<div class="tl"><h2>// DAILY INVESTMENT</h2><div class="tl-bars">
+  <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+  <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+  <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+  <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+  <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+  <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+  <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+  <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+</div></div>
+<div class="projs"><h2>// PROJECTS</h2><div class="proj-grid">
+  <div class="proj"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 74h · 05-13 → 05-20</div></div>
+  <div class="proj"><h3>StarYi</h3><div class="meta">18 sessions · 32h · 05-08 → 05-12</div></div>
+  <div class="proj"><h3>MetaVault</h3><div class="meta">12 sessions · 18h · 04-28 → 05-07</div></div>
+  <div class="proj"><h3>OfferManager</h3><div class="meta">8 sessions · 9h · 04-25 → 04-27</div></div>
+</div></div>
+<div class="tools"><h2>// TOOL USAGE</h2>
+  <div class="tool"><span class="tname">BASH</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+  <div class="tool"><span class="tname">READ</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+  <div class="tool"><span class="tname">EDIT</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+  <div class="tool"><span class="tname">WRITE</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+  <div class="tool"><span class="tname">GREP</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+  <div class="tool"><span class="tname">GLOB</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+  <div class="tool"><span class="tname">AGENT</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+</div>
+<footer>NOEFFORTWASTED://寸功不废//2026</footer>
+</body></html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 全屏视觉风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #0a0a0a;
+  --text: #ffffff;
+  --text2: rgba(255,255,255,0.5);
+  --text3: rgba(255,255,255,0.2);
+  --accent: #ff6b35;
+  --accent2: #004e89;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Full-screen Sections ── */
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Screen 1: Hero ── */
+.screen.hero {
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,107,53,0.08) 0%, transparent 70%);
+}
+
+.hero-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 40px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(100px, 18vw, 240px);
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+
+.hero-title span {
+  display: block;
+  background: linear-gradient(135deg, var(--accent), #ff9a5c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text3);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* ── Screen 2: Stats ── */
+.screen.stats {
+  background: var(--accent2);
+}
+
+.stats-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.stats-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.stat-item .stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-item .stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+}
+
+/* ── Screen 3: Categories ── */
+.screen.categories {
+  background: var(--bg);
+}
+
+.cat-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.cat-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+  color: var(--accent);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cat-card {
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  transition: border-color 0.3s;
+}
+
+.cat-card:hover { border-color: var(--accent); }
+
+.cat-card .cat-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.cat-card .cat-cn {
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 16px;
+}
+
+.cat-card .cat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* ── Screen 4: Timeline ── */
+.screen.timeline {
+  background: linear-gradient(180deg, var(--bg) 0%, #111 100%);
+}
+
+.tl-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.tl-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+}
+
+.tl-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+  min-height: 4px;
+}
+
+.tl-col .day {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 12px;
+}
+
+/* ── Screen 5: Projects ── */
+.screen.projects {
+  background: var(--accent);
+  color: #fff;
+}
+
+.proj-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.proj-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.proj-card {
+  padding: 40px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.proj-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.proj-card .proj-meta {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ── Screen 6: Tools ── */
+.screen.tools {
+  background: var(--bg);
+}
+
+.tools-content {
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.tools-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tool-item .tname {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+  width: 100px;
+}
+
+.tool-item .tbar {
+  flex: 1;
+  height: 16px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tool-item .tfill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.tool-item .tcount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--text2);
+  width: 80px;
+  text-align: right;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 48px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+</style>
+</head>
+<body>
+
+<!-- Screen 1: Hero -->
+<section class="screen hero">
+  <div class="hero-label">NoEffortWasted</div>
+  <h1 class="hero-title">寸功<span>不废</span></h1>
+  <p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p>
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<!-- Screen 2: Stats -->
+<section class="screen stats">
+  <div class="stats-content">
+    <div class="stats-title">THE NUMBERS</div>
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-value">40</div><div class="stat-label">Sessions</div></div>
+      <div class="stat-item"><div class="stat-value">30,372</div><div class="stat-label">Messages</div></div>
+      <div class="stat-item"><div class="stat-value">9,505</div><div class="stat-label">Tool Calls</div></div>
+      <div class="stat-item"><div class="stat-value">74h</div><div class="stat-label">Duration</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 3: Categories -->
+<section class="screen categories">
+  <div class="cat-content">
+    <div class="cat-title">CLASSIFICATION</div>
+    <div class="cat-grid">
+      <div class="cat-card"><div class="cat-name">CORE</div><div class="cat-cn">核心交互</div><div class="cat-num">4,956</div></div>
+      <div class="cat-card"><div class="cat-name">TOOLS</div><div class="cat-cn">工具使用</div><div class="cat-num">3,812</div></div>
+      <div class="cat-card"><div class="cat-name">SKILLS</div><div class="cat-cn">技能调用</div><div class="cat-num">428</div></div>
+      <div class="cat-card"><div class="cat-name">MEMORY</div><div class="cat-cn">记忆管理</div><div class="cat-num">186</div></div>
+      <div class="cat-card"><div class="cat-name">HOOKS</div><div class="cat-cn">钩子事件</div><div class="cat-num">94</div></div>
+      <div class="cat-card"><div class="cat-name">PROMPTS</div><div class="cat-cn">提示词工程</div><div class="cat-num">29</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 4: Timeline -->
+<section class="screen timeline">
+  <div class="tl-content">
+    <div class="tl-title">DAILY INVESTMENT</div>
+    <div class="tl-chart">
+      <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">05-13</div></div>
+      <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">05-14</div></div>
+      <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">05-15</div></div>
+      <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">05-16</div></div>
+      <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">05-17</div></div>
+      <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">05-18</div></div>
+      <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">05-19</div></div>
+      <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">05-20</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 5: Projects -->
+<section class="screen projects">
+  <div class="proj-content">
+    <div class="proj-title">PROJECTS</div>
+    <div class="proj-grid">
+      <div class="proj-card"><h3>NOEFFORTWASTED</h3><div class="proj-meta">40 sessions · 74h · 05-13 → 05-20</div></div>
+      <div class="proj-card"><h3>STARYI</h3><div class="proj-meta">18 sessions · 32h · 05-08 → 05-12</div></div>
+      <div class="proj-card"><h3>METAVALUT</h3><div class="proj-meta">12 sessions · 18h · 04-28 → 05-07</div></div>
+      <div class="proj-card"><h3>OFFERMANAGER</h3><div class="proj-meta">8 sessions · 9h · 04-25 → 04-27</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 6: Tools -->
+<section class="screen tools">
+  <div class="tools-content">
+    <div class="tools-title">TOOL USAGE</div>
+    <div class="tool-list">
+      <div class="tool-item"><span class="tname">BASH</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+      <div class="tool-item"><span class="tname">READ</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+      <div class="tool-item"><span class="tname">EDIT</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+      <div class="tool-item"><span class="tname">WRITE</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+      <div class="tool-item"><span class="tname">GREP</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+      <div class="tool-item"><span class="tname">GLOB</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+      <div class="tool-item"><span class="tname">AGENT</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>NOEFFORTWASTED · 寸功不废 · 2026</footer>
+
+</body>
+</html>

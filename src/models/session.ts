@@ -17,8 +17,10 @@ export interface Session {
   messages: Message[];
   /** 工具调用列表 */
   toolCalls: ToolCall[];
-  /** 总轮次时长（毫秒） */
+  /** 总轮次时长（毫秒）— AI active processing time */
   totalDurationMs: number;
+  /** 挂钟时长（毫秒）— endTime - startTime */
+  wallClockMs: number;
   /** 数据来源 */
   dataSource: string;
 }

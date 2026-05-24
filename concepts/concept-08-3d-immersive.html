@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 3D 沉浸风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Chakra+Petch:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: #000814;
+  --surface: rgba(0,180,216,0.08);
+  --surface2: rgba(0,180,216,0.15);
+  --text: #caf0f8;
+  --text2: rgba(202,240,248,0.5);
+  --text3: rgba(202,240,248,0.2);
+  --accent: #00b4d8;
+  --accent2: #0077b6;
+  --accent3: #90e0ef;
+  --neon: #48cae4;
+  --grid: rgba(0,180,216,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Chakra Petch', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  perspective: 1000px;
+}
+
+/* ── 3D Grid Floor ── */
+.floor {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40vh;
+  background:
+    linear-gradient(transparent 0%, rgba(0,180,216,0.03) 100%),
+    repeating-linear-gradient(90deg, var(--grid) 0px, var(--grid) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(0deg, var(--grid) 0px, var(--grid) 1px, transparent 1px, transparent 60px);
+  transform: perspective(500px) rotateX(60deg);
+  transform-origin: bottom center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px;
+  transform: translateZ(20px);
+}
+
+.hero-title {
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-title .glow {
+  color: var(--neon);
+  text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent2), 0 0 80px var(--accent2);
+}
+
+.hero-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 500px;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+/* ── Stats ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+  transform: translateZ(10px);
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid rgba(0,180,216,0.2);
+  padding: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.stat-card .stat-value {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--accent);
+}
+
+.stat-card .stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ── Categories ── */
+.cat-section {
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+
+.cat-cell {
+  background: var(--surface);
+  border: 1px solid rgba(0,180,216,0.15);
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.cat-cell .cat-name {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  margin-bottom: 12px;
+}
+
+.cat-cell .cat-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--neon);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+/* ── Timeline ── */
+.tl-section {
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+}
+
+.tl-card {
+  background: var(--surface);
+  border: 1px solid rgba(0,180,216,0.2);
+  padding: 32px;
+}
+
+.tl-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 24px;
+}
+
+.tl-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 140px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--neon), var(--accent2));
+  min-height: 4px;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.tl-col .day {
+  font-family: 'Chakra Petch', monospace;
+  font-size: 9px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ── Projects ── */
+.proj-section {
+  max-width: 1000px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.proj-card {
+  background: var(--surface);
+  border: 1px solid rgba(0,180,216,0.15);
+  padding: 28px;
+}
+
+.proj-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--neon);
+  text-shadow: 0 0 6px var(--accent);
+  margin-bottom: 8px;
+}
+
+.proj-card .proj-meta {
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+}
+
+/* ── Tools ── */
+.tools-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+.tools-card {
+  background: var(--surface);
+  border: 1px solid rgba(0,180,216,0.2);
+  padding: 32px;
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tool-item .tname {
+  font-size: 12px;
+  font-weight: 600;
+  width: 60px;
+  color: var(--accent3);
+}
+
+.tool-item .tbar {
+  flex: 1;
+  height: 8px;
+  background: rgba(0,180,216,0.06);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.tool-item .tfill {
+  height: 100%;
+  background: var(--neon);
+  border-radius: 1px;
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.tool-item .tcount {
+  font-size: 12px;
+  color: var(--text2);
+  width: 50px;
+  text-align: right;
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="floor"></div>
+
+<div class="content">
+<!-- Hero -->
+<section class="hero">
+  <h1 class="hero-title">寸功<span class="glow">不废</span></h1>
+  <p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。<br>每一份努力都沉淀为新成果。</p>
+</section>
+
+<!-- Stats -->
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-value">40</div><div class="stat-label">SESSIONS</div></div>
+  <div class="stat-card"><div class="stat-value">30,372</div><div class="stat-label">MESSAGES</div></div>
+  <div class="stat-card"><div class="stat-value">9,505</div><div class="stat-label">TOOL CALLS</div></div>
+  <div class="stat-card"><div class="stat-value">74h</div><div class="stat-label">DURATION</div></div>
+</div>
+
+<!-- Categories -->
+<div class="cat-section">
+  <div class="cat-grid">
+    <div class="cat-cell"><div class="cat-name">Core</div><div class="cat-num">4,956</div></div>
+    <div class="cat-cell"><div class="cat-name">Tools</div><div class="cat-num">3,812</div></div>
+    <div class="cat-cell"><div class="cat-name">Skills</div><div class="cat-num">428</div></div>
+    <div class="cat-cell"><div class="cat-name">Memory</div><div class="cat-num">186</div></div>
+    <div class="cat-cell"><div class="cat-name">Hooks</div><div class="cat-num">94</div></div>
+    <div class="cat-cell"><div class="cat-name">Prompts</div><div class="cat-num">29</div></div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<div class="tl-section">
+  <div class="tl-card">
+    <div class="tl-title">DAILY INVESTMENT</div>
+    <div class="tl-bars">
+      <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+      <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+      <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+      <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+      <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+      <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+      <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+      <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Projects -->
+<div class="proj-section">
+  <div class="proj-grid">
+    <div class="proj-card"><h3>NoEffortWasted</h3><div class="proj-meta">40 sessions · 74h · 05-13 → 05-20</div></div>
+    <div class="proj-card"><h3>StarYi</h3><div class="proj-meta">18 sessions · 32h · 05-08 → 05-12</div></div>
+    <div class="proj-card"><h3>MetaVault</h3><div class="proj-meta">12 sessions · 18h · 04-28 → 05-07</div></div>
+    <div class="proj-card"><h3>OfferManager</h3><div class="proj-meta">8 sessions · 9h · 04-25 → 04-27</div></div>
+  </div>
+</div>
+
+<!-- Tools -->
+<div class="tools-section">
+  <div class="tools-card">
+    <div class="tl-title">TOOL USAGE RANKING</div>
+    <div class="tool-list">
+      <div class="tool-item"><span class="tname">Bash</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+      <div class="tool-item"><span class="tname">Read</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+      <div class="tool-item"><span class="tname">Edit</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+      <div class="tool-item"><span class="tname">Write</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+      <div class="tool-item"><span class="tname">Grep</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+      <div class="tool-item"><span class="tname">Glob</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+      <div class="tool-item"><span class="tname">Agent</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>NOEFFORTWASTED · 寸功不废 · NEURAL PRACTICE TRACKER</footer>
+</div>
+
+</body>
+</html>

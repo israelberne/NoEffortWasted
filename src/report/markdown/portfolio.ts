@@ -2,10 +2,15 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { Portfolio, ProjectSummary } from '../../models/project-summary';
 import { DailySummary } from '../../models/daily-summary';
-import { formatDuration, shortProjectName } from './helpers';
+import { formatDuration } from './helpers';
+
+interface ReportOptions {
+  /** 是否生成作品集报告 */
+  generatePortfolio?: boolean;
+}
 
 /** 生成作品集总览 Markdown */
-export function generatePortfolioMd(portfolio: Portfolio, dailySummaries: DailySummary[]): string {
+export function generatePortfolioMd(portfolio: Portfolio, dailySummaries: DailySummary[], options?: ReportOptions): string {
   const lines: string[] = [];
 
   lines.push('# 寸功不废 -- AI 编程实践作品集');
@@ -96,8 +101,9 @@ export function generatePortfolioMd(portfolio: Portfolio, dailySummaries: DailyS
 }
 
 /** 将作品集写入文件 */
-export function writePortfolioMd(portfolio: Portfolio, dailySummaries: DailySummary[], outputDir: string): string {
-  const content = generatePortfolioMd(portfolio, dailySummaries);
+export function writePortfolioMd(portfolio: Portfolio, dailySummaries: DailySummary[], outputDir: string, options?: ReportOptions): string {
+  if (options?.generatePortfolio === false) return '';
+  const content = generatePortfolioMd(portfolio, dailySummaries, options);
   const filePath = path.join(outputDir, 'portfolio.md');
   fs.writeFileSync(filePath, content, 'utf-8');
   return filePath;

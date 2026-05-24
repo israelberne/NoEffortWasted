@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — Bento 卡片风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #f8f7f4;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --text2: #6b6b6b;
+  --accent: #e85d04;
+  --accent2: #dc2f02;
+  --accent3: #0077b6;
+  --accent4: #2d6a4f;
+  --border: #e8e6e1;
+  --shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Hero ── */
+.hero {
+  padding: 48px 32px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* ── Bento Grid ── */
+.bento {
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 0 32px 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.08);
+}
+
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 16px;
+}
+
+/* ── Stat Cards ── */
+.card.stat { grid-column: span 1; }
+
+.stat-value {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.stat-unit {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.card.stat:nth-child(1) .stat-value { color: var(--accent); }
+.card.stat:nth-child(2) .stat-value { color: var(--accent3); }
+.card.stat:nth-child(3) .stat-value { color: var(--accent4); }
+.card.stat:nth-child(4) .stat-value { color: var(--accent2); }
+
+/* ── Category Card ── */
+.card.categories { grid-column: span 2; grid-row: span 2; }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cat-item {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.cat-item .cat-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cat-item .cat-cn {
+  font-size: 11px;
+  color: var(--text2);
+  margin-bottom: 12px;
+}
+
+.cat-item .cat-num {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cat-item:nth-child(1) { border-left: 3px solid var(--accent); }
+.cat-item:nth-child(1) .cat-num { color: var(--accent); }
+.cat-item:nth-child(2) { border-left: 3px solid var(--accent3); }
+.cat-item:nth-child(2) .cat-num { color: var(--accent3); }
+.cat-item:nth-child(3) { border-left: 3px solid var(--accent4); }
+.cat-item:nth-child(3) .cat-num { color: var(--accent4); }
+.cat-item:nth-child(4) { border-left: 3px solid var(--accent2); }
+.cat-item:nth-child(4) .cat-num { color: var(--accent2); }
+.cat-item:nth-child(5) { border-left: 3px solid var(--accent); }
+.cat-item:nth-child(5) .cat-num { color: var(--accent); }
+.cat-item:nth-child(6) { border-left: 3px solid var(--accent3); }
+.cat-item:nth-child(6) .cat-num { color: var(--accent3); }
+
+/* ── Timeline Card ── */
+.card.timeline { grid-column: span 2; }
+
+.tl-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  background: var(--accent);
+  min-height: 4px;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+.tl-col:hover .bar { opacity: 1; }
+
+.tl-col .day {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text2);
+  margin-top: 8px;
+}
+
+/* ── Projects Card ── */
+.card.projects { grid-column: span 2; }
+
+.proj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proj-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.proj-item .proj-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.proj-item .proj-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ── Tools Card ── */
+.card.tools { grid-column: span 2; }
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tool-item .tname {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  width: 60px;
+}
+
+.tool-item .tbar {
+  flex: 1;
+  height: 10px;
+  background: var(--bg);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.tool-item .tfill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.8s ease;
+}
+
+.tool-item:nth-child(1) .tfill { background: var(--accent); }
+.tool-item:nth-child(2) .tfill { background: var(--accent3); }
+.tool-item:nth-child(3) .tfill { background: var(--accent4); }
+.tool-item:nth-child(4) .tfill { background: var(--accent2); }
+
+.tool-item .tcount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  width: 50px;
+  text-align: right;
+}
+
+/* ── Philosophy Card ── */
+.card.philosophy {
+  grid-column: span 2;
+  background: var(--text);
+  color: #fff;
+  border-color: transparent;
+}
+
+.card.philosophy .card-label { color: rgba(255,255,255,0.4); }
+
+.philosophy-text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.philosophy-text span { color: var(--accent); }
+
+/* ── Footer ── */
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 48px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-label">NoEffortWasted / NEW</div>
+  <h1 class="hero-title">寸功不废</h1>
+  <p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p>
+</section>
+
+<!-- Bento Grid -->
+<div class="bento">
+  <!-- Stats -->
+  <div class="card stat">
+    <div class="card-label">Sessions</div>
+    <div class="stat-value">40</div>
+    <div class="stat-unit">个会话</div>
+  </div>
+  <div class="card stat">
+    <div class="card-label">Messages</div>
+    <div class="stat-value">30,372</div>
+    <div class="stat-unit">条消息</div>
+  </div>
+  <div class="card stat">
+    <div class="card-label">Tool Calls</div>
+    <div class="stat-value">9,505</div>
+    <div class="stat-unit">次调用</div>
+  </div>
+  <div class="card stat">
+    <div class="card-label">Duration</div>
+    <div class="stat-value">74h</div>
+    <div class="stat-unit">投入时间</div>
+  </div>
+
+  <!-- Philosophy -->
+  <div class="card philosophy">
+    <div class="card-label">Philosophy</div>
+    <div class="philosophy-text">每一分钟投入，都被<span>记录</span>。每一份努力，都沉淀为<span>新成果</span>。</div>
+  </div>
+
+  <!-- Categories -->
+  <div class="card categories">
+    <div class="card-label">Classification / 六维分类</div>
+    <div class="cat-grid">
+      <div class="cat-item">
+        <div class="cat-name">Core</div>
+        <div class="cat-cn">核心交互</div>
+        <div class="cat-num">4,956</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-name">Tools</div>
+        <div class="cat-cn">工具使用</div>
+        <div class="cat-num">3,812</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-name">Skills</div>
+        <div class="cat-cn">技能调用</div>
+        <div class="cat-num">428</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-name">Memory</div>
+        <div class="cat-cn">记忆管理</div>
+        <div class="cat-num">186</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-name">Hooks</div>
+        <div class="cat-cn">钩子事件</div>
+        <div class="cat-num">94</div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-name">Prompts</div>
+        <div class="cat-cn">提示词工程</div>
+        <div class="cat-num">29</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card timeline">
+    <div class="card-label">Daily Investment</div>
+    <div class="tl-bars">
+      <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+      <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+      <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+      <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+      <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+      <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+      <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+      <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="card projects">
+    <div class="card-label">Projects</div>
+    <div class="proj-list">
+      <div class="proj-item"><span class="proj-name">NoEffortWasted</span><span class="proj-meta">40 sessions · 74h</span></div>
+      <div class="proj-item"><span class="proj-name">StarYi</span><span class="proj-meta">18 sessions · 32h</span></div>
+      <div class="proj-item"><span class="proj-name">MetaVault</span><span class="proj-meta">12 sessions · 18h</span></div>
+      <div class="proj-item"><span class="proj-name">OfferManager</span><span class="proj-meta">8 sessions · 9h</span></div>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="card tools">
+    <div class="card-label">Tool Usage</div>
+    <div class="tool-list">
+      <div class="tool-item"><span class="tname">Bash</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+      <div class="tool-item"><span class="tname">Read</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+      <div class="tool-item"><span class="tname">Edit</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+      <div class="tool-item"><span class="tname">Write</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+      <div class="tool-item"><span class="tname">Grep</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+      <div class="tool-item"><span class="tname">Glob</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+      <div class="tool-item"><span class="tname">Agent</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>NoEffortWasted · 寸功不废</footer>
+
+</body>
+</html>

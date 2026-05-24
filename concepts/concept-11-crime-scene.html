@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 犯罪现场风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --bg:#f5f5f5; --surface:#fff; --text:#1a1a1a; --text2:#666; --text3:#aaa;
+  --red:#e60012; --yellow:#ffd700; --tape-yellow:#ffd700; --tape-black:#1a1a1a;
+  --glow-red:0 0 20px rgba(230,0,18,0.25); --glow-yellow:0 0 20px rgba(255,215,0,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Space Grotesk',sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+/* ═══ Crime scene tape strips ═══ */
+.tape {
+  position:fixed; z-index:1000; pointer-events:none;
+  height:36px; width:200vw;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--tape-yellow) 0px, var(--tape-yellow) 20px,
+    var(--tape-black) 20px, var(--tape-black) 40px
+  );
+  box-shadow:0 2px 12px rgba(0,0,0,0.15);
+}
+.tape-1 { top:8%; left:-10vw; transform:rotate(-3deg); animation:tapeSway1 8s ease-in-out infinite; }
+.tape-2 { top:38%; left:-10vw; transform:rotate(2deg); animation:tapeSway2 10s ease-in-out infinite; }
+.tape-3 { top:68%; left:-10vw; transform:rotate(-1.5deg); animation:tapeSway3 12s ease-in-out infinite; }
+.tape-4 { top:92%; left:-10vw; transform:rotate(1deg); animation:tapeSway1 9s ease-in-out infinite; }
+
+@keyframes tapeSway1 { 0%,100%{transform:rotate(-3deg) translateY(0)} 50%{transform:rotate(-2deg) translateY(6px)} }
+@keyframes tapeSway2 { 0%,100%{transform:rotate(2deg) translateY(0)} 50%{transform:rotate(1.5deg) translateY(-8px)} }
+@keyframes tapeSway3 { 0%,100%{transform:rotate(-1.5deg) translateY(0)} 50%{transform:rotate(-1deg) translateY(5px)} }
+
+/* Tape text overlay */
+.tape::after {
+  content:'DO NOT CROSS · 寸功不废 · DO NOT CROSS · NO EFFORT WASTED · DO NOT CROSS · 寸功不废 · DO NOT CROSS · NO EFFORT WASTED · ';
+  position:absolute; top:50%; left:0; white-space:nowrap;
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+  letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--tape-black); transform:translateY(-50%);
+  animation:tapeScroll 20s linear infinite;
+}
+.tape-2::after, .tape-4::after { animation-direction:reverse; animation-duration:25s; }
+@keyframes tapeScroll { 0%{transform:translateY(-50%) translateX(0)} 100%{transform:translateY(-50%) translateX(-50%)} }
+
+/* ═══ Diagonal corner tape pieces ═══ */
+.corner-tape {
+  position:fixed; z-index:999; pointer-events:none;
+  width:160px; height:28px;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--tape-yellow) 0px, var(--tape-yellow) 16px,
+    var(--tape-black) 16px, var(--tape-black) 32px
+  );
+  box-shadow:0 1px 8px rgba(0,0,0,0.12);
+  opacity:0.7;
+}
+.corner-tape.tl { top:20px; left:-40px; transform:rotate(-35deg); }
+.corner-tape.tr { top:60px; right:-40px; transform:rotate(32deg); }
+.corner-tape.bl { bottom:80px; left:-30px; transform:rotate(25deg); }
+.corner-tape.br { bottom:30px; right:-30px; transform:rotate(-28deg); }
+
+/* ═══ Evidence markers ═══ */
+.evidence {
+  position:fixed; z-index:998; pointer-events:none;
+  width:28px; height:28px; border-radius:50%;
+  background:var(--red); color:#fff;
+  font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--glow-red);
+  animation:evidencePulse 3s ease-in-out infinite;
+}
+.evidence-1 { top:15%; right:12%; animation-delay:0s; }
+.evidence-2 { top:52%; left:8%; animation-delay:1s; }
+.evidence-3 { top:78%; right:20%; animation-delay:2s; }
+@keyframes evidencePulse { 0%,100%{transform:scale(1);opacity:0.8} 50%{transform:scale(1.15);opacity:1} }
+
+/* ═══ Chalk outline (subtle) ═══ */
+.chalk {
+  position:fixed; z-index:0; pointer-events:none;
+  border:2px dashed rgba(26,26,26,0.06);
+  border-radius:50%;
+  animation:chalkFade 6s ease-in-out infinite alternate;
+}
+.chalk-1 { width:300px; height:300px; top:20%; right:5%; }
+.chalk-2 { width:200px; height:200px; bottom:15%; left:3%; animation-delay:2s; }
+@keyframes chalkFade { 0%{opacity:0.3} 100%{opacity:0.6} }
+
+.content { position:relative; z-index:1; }
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  padding:0 8vw; position:relative;
+}
+.hero-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:32px; }
+.hero-title-wrap { flex:1; }
+
+.hero-title {
+  font-size:clamp(80px,14vw,200px); font-weight:700; line-height:0.9;
+  letter-spacing:-0.05em; position:relative;
+}
+.hero-title .char {
+  display:inline-block; position:relative;
+  animation:charReveal 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+.hero-title .char:nth-child(1) { animation-delay:0.1s; color:var(--text); }
+.hero-title .char:nth-child(2) { animation-delay:0.2s; color:var(--text); }
+.hero-title .char:nth-child(3) { animation-delay:0.3s; color:var(--red); text-shadow:var(--glow-red); }
+.hero-title .char:nth-child(4) { animation-delay:0.4s; color:var(--yellow); text-shadow:var(--glow-yellow); }
+
+@keyframes charReveal {
+  0% { opacity:0; transform:translateY(80px) rotateX(40deg) scale(0.8); filter:blur(10px); }
+  100% { opacity:1; transform:translateY(0) rotateX(0) scale(1); filter:blur(0); }
+}
+
+/* Glitch on hover */
+.hero-title .char:hover { animation:glitch 0.3s steps(2) both; }
+@keyframes glitch {
+  0% { transform:translate(0); }
+  20% { transform:translate(-3px,3px); filter:hue-rotate(90deg); }
+  40% { transform:translate(3px,-3px); filter:hue-rotate(180deg); }
+  60% { transform:translate(-2px,-2px); filter:hue-rotate(270deg); }
+  80% { transform:translate(2px,2px); filter:hue-rotate(360deg); }
+  100% { transform:translate(0); filter:hue-rotate(0); }
+}
+
+/* ═══ Nav rail ═══ */
+.nav-rail {
+  display:flex; flex-direction:column; gap:2px;
+  padding-top:24px; margin-left:40px; min-width:160px;
+}
+.nav-rail a {
+  text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:11px;
+  letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--text2); padding:8px 16px; position:relative;
+  transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+  border-left:2px solid var(--text3);
+}
+.nav-rail a::before { content:'//'; margin-right:8px; opacity:0; transition:opacity 0.3s; }
+.nav-rail a:hover { color:var(--red); border-left-color:var(--red); padding-left:24px; }
+.nav-rail a:hover::before { opacity:1; }
+.nav-rail a.active { color:var(--red); border-left-color:var(--red); background:rgba(230,0,18,0.04); }
+.nav-rail a.active::before { opacity:1; }
+
+/* ═══ Hero sub ═══ */
+.hero-sub {
+  font-size:clamp(14px,1.5vw,18px); color:var(--text2); max-width:480px;
+  line-height:1.8; margin-top:24px;
+  animation:fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.8s both;
+}
+.hero-sub strong { color:var(--red); font-weight:500; }
+
+@keyframes fadeUp { 0%{opacity:0;transform:translateY(30px)} 100%{opacity:1;transform:translateY(0)} }
+
+/* ═══ Hero line ═══ */
+.hero-line {
+  width:100%; height:3px; margin-top:48px;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--yellow) 0px, var(--yellow) 10px,
+    var(--red) 10px, var(--red) 20px
+  );
+  animation:lineExpand 1.5s cubic-bezier(0.16,1,0.3,1) 1s both;
+  position:relative;
+}
+.hero-line::after {
+  content:''; position:absolute; right:0; top:-4px; width:10px; height:10px;
+  background:var(--red); border-radius:50%;
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes lineExpand { 0%{transform:scaleX(0);transform-origin:left} 100%{transform:scaleX(1);transform-origin:left} }
+@keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)} }
+
+/* ═══ STATS ═══ */
+.stats {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  padding:0 8vw; margin-bottom:80px;
+  animation:fadeUp 1s cubic-bezier(0.16,1,0.3,1) 1.2s both;
+}
+.stat {
+  background:var(--surface); border:2px solid var(--text);
+  padding:36px 28px; text-align:center; position:relative; overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+/* Diagonal corner clip */
+.stat::before {
+  content:''; position:absolute; top:0; right:0;
+  width:0; height:0;
+  border-style:solid; border-width:0 24px 24px 0;
+  border-color:transparent var(--bg) transparent transparent;
+  z-index:2;
+}
+.stat::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0px,var(--yellow) 4px,var(--red) 4px,var(--red) 8px);
+  transform:scaleX(0); transition:transform 0.4s;
+}
+.stat:hover::after { transform:scaleX(1); }
+.stat:hover { transform:translateY(-6px); box-shadow:6px 6px 0 var(--text); }
+.stat .val {
+  font-family:'JetBrains Mono',monospace; font-size:48px; font-weight:700;
+  line-height:1; margin-bottom:8px; color:var(--red);
+}
+.stat .lbl {
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em;
+  color:var(--text2); text-transform:uppercase;
+}
+
+/* ═══ SECTIONS ═══ */
+.section { padding:0 8vw; margin-bottom:80px; }
+.section-header { display:flex; align-items:baseline; gap:16px; margin-bottom:32px; }
+.section-tag {
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em;
+  color:var(--yellow); background:var(--text); padding:4px 12px;
+}
+.section-title { font-size:clamp(28px,4vw,48px); font-weight:700; letter-spacing:-0.03em; }
+
+/* ═══ CATEGORIES ═══ */
+.cat-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; }
+.cat {
+  background:var(--surface); border:2px solid var(--text);
+  padding:24px 12px; text-align:center; position:relative; overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.cat::before {
+  content:''; position:absolute; top:0; right:0;
+  width:0; height:0; border-style:solid; border-width:0 16px 16px 0;
+  border-color:transparent var(--bg) transparent transparent;
+}
+.cat::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:4px;
+  transform:scaleX(0); transition:transform 0.4s;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0px,var(--yellow) 3px,var(--red) 3px,var(--red) 6px);
+}
+.cat:hover::after { transform:scaleX(1); }
+.cat:hover { transform:translateY(-6px); box-shadow:4px 4px 0 var(--text); }
+.cat .name {
+  font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.2em;
+  color:var(--text2); text-transform:uppercase; margin-bottom:12px;
+}
+.cat .num {
+  font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:700;
+  transition:all 0.3s;
+}
+.cat:hover .num { transform:scale(1.1); }
+.cat:nth-child(1) .num { color:var(--red); }
+.cat:nth-child(2) .num { color:var(--text); }
+.cat:nth-child(3) .num { color:var(--yellow); text-shadow:0 0 8px rgba(255,215,0,0.4); }
+.cat:nth-child(4) .num { color:var(--red); }
+.cat:nth-child(5) .num { color:var(--text); }
+.cat:nth-child(6) .num { color:var(--text2); }
+
+/* ═══ TIMELINE ═══ */
+.tl-card {
+  background:var(--surface); border:2px solid var(--text);
+  padding:36px; position:relative; overflow:hidden;
+}
+.tl-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0px,var(--yellow) 6px,var(--red) 6px,var(--red) 12px);
+}
+.tl-bars { display:flex; align-items:flex-end; gap:8px; height:140px; }
+.tl-col {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-end; height:100%; position:relative;
+}
+.tl-col .bar {
+  width:100%; min-height:4px; position:relative;
+  background:linear-gradient(180deg,var(--red),rgba(230,0,18,0.2));
+  border-radius:1px 1px 0 0;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  animation:barGrow 1.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+.tl-col:nth-child(1) .bar { animation-delay:0.1s; }
+.tl-col:nth-child(2) .bar { animation-delay:0.15s; }
+.tl-col:nth-child(3) .bar { animation-delay:0.2s; }
+.tl-col:nth-child(4) .bar { animation-delay:0.25s; }
+.tl-col:nth-child(5) .bar { animation-delay:0.3s; }
+.tl-col:nth-child(6) .bar { animation-delay:0.35s; }
+.tl-col:nth-child(7) .bar { animation-delay:0.4s; }
+.tl-col:nth-child(8) .bar { animation-delay:0.45s; }
+@keyframes barGrow { 0%{transform:scaleY(0);transform-origin:bottom} 100%{transform:scaleY(1);transform-origin:bottom} }
+
+.tl-col .bar::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--yellow); box-shadow:0 0 8px rgba(255,215,0,0.5);
+  opacity:0; transition:opacity 0.3s;
+}
+.tl-col:hover .bar::after { opacity:1; }
+.tl-col:hover .bar { filter:brightness(1.2); transform:scaleX(1.05); }
+.tl-col .day {
+  font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text2);
+  margin-top:10px; transition:color 0.3s;
+}
+.tl-col:hover .day { color:var(--red); }
+
+/* ═══ PROJECTS ═══ */
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.proj {
+  background:var(--surface); border:2px solid var(--text);
+  padding:28px; position:relative; overflow:hidden;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.proj::before {
+  content:''; position:absolute; top:0; left:0; width:4px; height:0;
+  background:repeating-linear-gradient(0deg,var(--yellow) 0px,var(--yellow) 4px,var(--red) 4px,var(--red) 8px);
+  transition:height 0.4s;
+}
+.proj:hover::before { height:100%; }
+.proj:hover { transform:translateX(4px); box-shadow:4px 4px 0 var(--text); }
+.proj h3 {
+  font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:700;
+  color:var(--red); margin-bottom:6px;
+}
+.proj .meta { font-size:12px; color:var(--text2); font-family:'JetBrains Mono',monospace; }
+
+/* ═══ TOOLS ═══ */
+.tools-card {
+  background:var(--surface); border:2px solid var(--text);
+  padding:36px; position:relative; overflow:hidden;
+}
+.tools-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:4px;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0px,var(--yellow) 6px,var(--red) 6px,var(--red) 12px);
+}
+.tool { display:flex; align-items:center; gap:16px; padding:10px 0; position:relative; }
+.tool::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:repeating-linear-gradient(-90deg,var(--text3) 0px,var(--text3) 4px,transparent 4px,transparent 8px);
+}
+.tool .tname {
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500;
+  width:60px; color:var(--text2); letter-spacing:0.05em;
+}
+.tool .tbar { flex:1; height:8px; background:var(--bg); border:1px solid var(--text3); position:relative; overflow:hidden; }
+.tool .tfill {
+  height:100%; position:relative;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0px,var(--yellow) 4px,var(--red) 4px,var(--red) 8px);
+  animation:fillSlide 1.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fillSlide { 0%{transform:scaleX(0);transform-origin:left} 100%{transform:scaleX(1);transform-origin:left} }
+
+.tool .tcount {
+  font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text2);
+  width:50px; text-align:right; font-variant-numeric:tabular-nums;
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  padding:48px 8vw; text-align:center;
+  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.3em;
+  color:var(--text3); text-transform:uppercase;
+  border-top:3px solid var(--text);
+  position:relative;
+}
+footer::before {
+  content:'■ ■ ■'; display:block; margin-bottom:16px; color:var(--red);
+  letter-spacing:1em;
+}
+
+/* ═══ Scroll reveal ═══ */
+.reveal { opacity:0; transform:translateY(40px); transition:all 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ═══ Cursor trail ═══ */
+.cursor-trail {
+  position:fixed; width:10px; height:10px; border-radius:50%;
+  background:var(--red); pointer-events:none; z-index:9997;
+  opacity:0; transition:opacity 0.3s;
+  box-shadow:0 0 12px rgba(230,0,18,0.4);
+}
+</style>
+</head>
+<body>
+
+<!-- Crime scene tapes -->
+<div class="tape tape-1"></div>
+<div class="tape tape-2"></div>
+<div class="tape tape-3"></div>
+<div class="tape tape-4"></div>
+
+<!-- Corner tape pieces -->
+<div class="corner-tape tl"></div>
+<div class="corner-tape tr"></div>
+<div class="corner-tape bl"></div>
+<div class="corner-tape br"></div>
+
+<!-- Evidence markers -->
+<div class="evidence evidence-1">1</div>
+<div class="evidence evidence-2">2</div>
+<div class="evidence evidence-3">3</div>
+
+<!-- Chalk outlines -->
+<div class="chalk chalk-1"></div>
+<div class="chalk chalk-2"></div>
+
+<!-- Cursor trail -->
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<div class="content">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">
+        <span class="char">寸</span><span class="char">功</span><span class="char">不</span><span class="char">废</span>
+      </h1>
+    </div>
+    <nav class="nav-rail">
+      <a href="#" class="active">总览</a>
+      <a href="#">分类</a>
+      <a href="#">时间线</a>
+      <a href="#">项目</a>
+    </nav>
+  </div>
+  <p class="hero-sub"><strong>你的每一分钟投入，都会被记录，不会被浪费。</strong>每一份努力都沉淀为新成果。</p>
+  <div class="hero-line"></div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats reveal">
+  <div class="stat"><div class="val" data-target="40">0</div><div class="lbl">Sessions</div></div>
+  <div class="stat"><div class="val" data-target="30372">0</div><div class="lbl">Messages</div></div>
+  <div class="stat"><div class="val" data-target="9505">0</div><div class="lbl">Tool Calls</div></div>
+  <div class="stat"><div class="val" data-target="74">0</div><div class="lbl">Hours</div></div>
+</div>
+
+<!-- ═══ CATEGORIES ═══ -->
+<div class="section reveal">
+  <div class="section-header">
+    <span class="section-tag">01</span>
+    <h2 class="section-title">六维分类</h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat"><div class="name">Core</div><div class="num">4,956</div></div>
+    <div class="cat"><div class="name">Tools</div><div class="num">3,812</div></div>
+    <div class="cat"><div class="name">Skills</div><div class="num">428</div></div>
+    <div class="cat"><div class="name">Memory</div><div class="num">186</div></div>
+    <div class="cat"><div class="name">Hooks</div><div class="num">94</div></div>
+    <div class="cat"><div class="name">Prompts</div><div class="num">29</div></div>
+  </div>
+</div>
+
+<!-- ═══ TIMELINE ═══ -->
+<div class="section reveal">
+  <div class="section-header">
+    <span class="section-tag">02</span>
+    <h2 class="section-title">每日投入</h2>
+  </div>
+  <div class="tl-card"><div class="tl-bars">
+    <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+    <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+    <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+    <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+    <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+    <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+    <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+    <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+  </div></div>
+</div>
+
+<!-- ═══ PROJECTS ═══ -->
+<div class="section reveal">
+  <div class="section-header">
+    <span class="section-tag">03</span>
+    <h2 class="section-title">项目履历</h2>
+  </div>
+  <div class="proj-grid">
+    <div class="proj"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 74h · 05-13 → 05-20</div></div>
+    <div class="proj"><h3>StarYi</h3><div class="meta">18 sessions · 32h · 05-08 → 05-12</div></div>
+    <div class="proj"><h3>MetaVault</h3><div class="meta">12 sessions · 18h · 04-28 → 05-07</div></div>
+    <div class="proj"><h3>OfferManager</h3><div class="meta">8 sessions · 9h · 04-25 → 04-27</div></div>
+  </div>
+</div>
+
+<!-- ═══ TOOLS ═══ -->
+<div class="section reveal">
+  <div class="section-header">
+    <span class="section-tag">04</span>
+    <h2 class="section-title">工具排行</h2>
+  </div>
+  <div class="tools-card">
+    <div class="tool"><span class="tname">Bash</span><span class="tbar"><span class="tfill" style="width:100%"></span></span><span class="tcount">3,241</span></div>
+    <div class="tool"><span class="tname">Read</span><span class="tbar"><span class="tfill" style="width:72%"></span></span><span class="tcount">2,332</span></div>
+    <div class="tool"><span class="tname">Edit</span><span class="tbar"><span class="tfill" style="width:58%"></span></span><span class="tcount">1,880</span></div>
+    <div class="tool"><span class="tname">Write</span><span class="tbar"><span class="tfill" style="width:35%"></span></span><span class="tcount">1,133</span></div>
+    <div class="tool"><span class="tname">Grep</span><span class="tbar"><span class="tfill" style="width:22%"></span></span><span class="tcount">712</span></div>
+    <div class="tool"><span class="tname">Glob</span><span class="tbar"><span class="tfill" style="width:12%"></span></span><span class="tcount">389</span></div>
+    <div class="tool"><span class="tname">Agent</span><span class="tbar"><span class="tfill" style="width:8%"></span></span><span class="tcount">258</span></div>
+  </div>
+</div>
+
+<footer>NoEffortWasted · 寸功不废 · Case Closed</footer>
+</div>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold:0.15 });
+reveals.forEach(el => observer.observe(el));
+
+// Number counter
+const counters = document.querySelectorAll('.stat .val');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    const duration = 2000;
+    const start = performance.now();
+    const animate = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = target >= 1000 ? current.toLocaleString() : current;
+      if (progress < 1) requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+    counterObserver.unobserve(el);
+  });
+}, { threshold:0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// Cursor trail
+const trail = document.getElementById('cursorTrail');
+let trailX = 0, trailY = 0, mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; trail.style.opacity = '0.6'; });
+document.addEventListener('mouseleave', () => { trail.style.opacity = '0'; });
+function animateTrail() {
+  trailX += (mouseX - trailX) * 0.12;
+  trailY += (mouseY - trailY) * 0.12;
+  trail.style.left = trailX - 5 + 'px';
+  trail.style.top = trailY - 5 + 'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// Magnetic hover on stats
+document.querySelectorAll('.stat').forEach(stat => {
+  stat.addEventListener('mousemove', (e) => {
+    const rect = stat.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    stat.style.transform = `translateY(-6px) translate(${x * 0.04}px, ${y * 0.04}px)`;
+  });
+  stat.addEventListener('mouseleave', () => { stat.style.transform = ''; });
+});
+
+// Tilt on categories
+document.querySelectorAll('.cat').forEach(cat => {
+  cat.addEventListener('mousemove', (e) => {
+    const rect = cat.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    cat.style.transform = `translateY(-6px) perspective(400px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  });
+  cat.addEventListener('mouseleave', () => { cat.style.transform = ''; });
+});
+</script>
+</body></html>

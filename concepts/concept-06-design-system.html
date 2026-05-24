@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 设计系统风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --surface2: #e8e8e8;
+  --text: #161616;
+  --text2: #525252;
+  --text3: #a8a8a8;
+  --accent: #0f62fe;
+  --accent-light: #e8f0ff;
+  --border: #c6c6c6;
+  --border2: #e0e0e0;
+  --success: #198038;
+  --warning: #f1c21b;
+  --error: #da1e28;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header .logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+header .logo-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+header .logo-text span { color: var(--text3); font-weight: 400; }
+
+header nav {
+  display: flex;
+  gap: 0;
+}
+
+header nav a {
+  font-size: 13px;
+  color: var(--text2);
+  padding: 8px 16px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+header nav a:hover { color: var(--text); }
+header nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Page ── */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* ── Section ── */
+.section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.section-header .tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+/* ── Stats ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.stat-card .stat-icon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* ── Categories ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cat-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cat-card .cat-color {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.cat-card:nth-child(1) .cat-color { background: var(--accent); }
+.cat-card:nth-child(2) .cat-color { background: var(--success); }
+.cat-card:nth-child(3) .cat-color { background: var(--warning); }
+.cat-card:nth-child(4) .cat-color { background: var(--error); }
+.cat-card:nth-child(5) .cat-color { background: var(--text2); }
+.cat-card:nth-child(6) .cat-color { background: var(--text3); }
+
+.cat-card .cat-info .cat-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cat-card .cat-info .cat-cn {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.cat-card .cat-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  margin-left: auto;
+}
+
+/* ── Timeline ── */
+.tl-container {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.tl-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 120px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+  min-height: 4px;
+}
+
+.tl-col .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ── Projects ── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.proj-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.proj-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.proj-card .proj-period {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.proj-card .proj-stats-row {
+  display: flex;
+  gap: 24px;
+}
+
+.proj-card .proj-stat {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.proj-card .proj-stat strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Tools ── */
+.tool-table {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.tool-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tool-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border2);
+  text-align: left;
+}
+
+.tool-table td {
+  font-size: 13px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.tool-table td.tool-name {
+  font-weight: 500;
+}
+
+.tool-table td.tool-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+}
+
+.tool-table td .bar-cell {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.tool-table td .bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo-group">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">NoEffortWasted <span>/ 寸功不废</span></div>
+  </div>
+  <nav>
+    <a class="active">Overview</a>
+    <a>Categories</a>
+    <a>Timeline</a>
+    <a>Projects</a>
+    <a>Tools</a>
+  </nav>
+</header>
+
+<!-- Page -->
+<div class="page">
+
+  <!-- Stats -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Overview</h2>
+      <span class="tag">2026-04-25 → 2026-05-20</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">S</div>
+        <div class="stat-value">40</div>
+        <div class="stat-label">Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">M</div>
+        <div class="stat-value">30,372</div>
+        <div class="stat-label">Messages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">T</div>
+        <div class="stat-value">9,505</div>
+        <div class="stat-label">Tool Calls</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">D</div>
+        <div class="stat-value">74h 11m</div>
+        <div class="stat-label">Duration</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Classification</h2>
+      <span class="tag">6 categories</span>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card"><div class="cat-color"></div><div class="cat-info"><div class="cat-name">Core</div><div class="cat-cn">核心交互</div></div><div class="cat-num">4,956</div></div>
+      <div class="cat-card"><div class="cat-color"></div><div class="cat-info"><div class="cat-name">Tools</div><div class="cat-cn">工具使用</div></div><div class="cat-num">3,812</div></div>
+      <div class="cat-card"><div class="cat-color"></div><div class="cat-info"><div class="cat-name">Skills</div><div class="cat-cn">技能调用</div></div><div class="cat-num">428</div></div>
+      <div class="cat-card"><div class="cat-color"></div><div class="cat-info"><div class="cat-name">Memory</div><div class="cat-cn">记忆管理</div></div><div class="cat-num">186</div></div>
+      <div class="cat-card"><div class="cat-color"></div><div class="cat-info"><div class="cat-name">Hooks</div><div class="cat-cn">钩子事件</div></div><div class="cat-num">94</div></div>
+      <div class="cat-card"><div class="cat-color"></div><div class="cat-info"><div class="cat-name">Prompts</div><div class="cat-cn">提示词工程</div></div><div class="cat-num">29</div></div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Daily Investment</h2>
+      <span class="tag">8 days</span>
+    </div>
+    <div class="tl-container">
+      <div class="tl-bars">
+        <div class="tl-col"><div class="bar" style="height:20%"></div><div class="label">05-13</div></div>
+        <div class="tl-col"><div class="bar" style="height:55%"></div><div class="label">05-14</div></div>
+        <div class="tl-col"><div class="bar" style="height:30%"></div><div class="label">05-15</div></div>
+        <div class="tl-col"><div class="bar" style="height:60%"></div><div class="label">05-16</div></div>
+        <div class="tl-col"><div class="bar" style="height:45%"></div><div class="label">05-17</div></div>
+        <div class="tl-col"><div class="bar" style="height:72%"></div><div class="label">05-18</div></div>
+        <div class="tl-col"><div class="bar" style="height:100%"></div><div class="label">05-19</div></div>
+        <div class="tl-col"><div class="bar" style="height:85%"></div><div class="label">05-20</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <span class="tag">4 projects</span>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <h3>NoEffortWasted</h3>
+        <div class="proj-period">05-13 → 05-20</div>
+        <div class="proj-stats-row">
+          <div class="proj-stat"><strong>40</strong> sessions</div>
+          <div class="proj-stat"><strong>74h</strong> duration</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <h3>StarYi</h3>
+        <div class="proj-period">05-08 → 05-12</div>
+        <div class="proj-stats-row">
+          <div class="proj-stat"><strong>18</strong> sessions</div>
+          <div class="proj-stat"><strong>32h</strong> duration</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <h3>MetaVault</h3>
+        <div class="proj-period">04-28 → 05-07</div>
+        <div class="proj-stats-row">
+          <div class="proj-stat"><strong>12</strong> sessions</div>
+          <div class="proj-stat"><strong>18h</strong> duration</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <h3>OfferManager</h3>
+        <div class="proj-period">04-25 → 04-27</div>
+        <div class="proj-stats-row">
+          <div class="proj-stat"><strong>8</strong> sessions</div>
+          <div class="proj-stat"><strong>9h</strong> duration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Tool Usage</h2>
+      <span class="tag">9,505 total</span>
+    </div>
+    <div class="tool-table">
+      <table>
+        <thead><tr><th>Tool</th><th>Distribution</th><th>Count</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-name">Bash</td><td><div class="bar-cell"><div class="bar-fill" style="width:100%"></div></div></td><td class="tool-count">3,241</td></tr>
+          <tr><td class="tool-name">Read</td><td><div class="bar-cell"><div class="bar-fill" style="width:72%"></div></div></td><td class="tool-count">2,332</td></tr>
+          <tr><td class="tool-name">Edit</td><td><div class="bar-cell"><div class="bar-fill" style="width:58%"></div></div></td><td class="tool-count">1,880</td></tr>
+          <tr><td class="tool-name">Write</td><td><div class="bar-cell"><div class="bar-fill" style="width:35%"></div></div></td><td class="tool-count">1,133</td></tr>
+          <tr><td class="tool-name">Grep</td><td><div class="bar-cell"><div class="bar-fill" style="width:22%"></div></div></td><td class="tool-count">712</td></tr>
+          <tr><td class="tool-name">Glob</td><td><div class="bar-cell"><div class="bar-fill" style="width:12%"></div></div></td><td class="tool-count">389</td></tr>
+          <tr><td class="tool-name">Agent</td><td><div class="bar-cell"><div class="bar-fill" style="width:8%"></div></div></td><td class="tool-count">258</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>NoEffortWasted · 寸功不废 · AI Coding Practice Tracker & Portfolio Generator</footer>
+</div>
+
+</body>
+</html>

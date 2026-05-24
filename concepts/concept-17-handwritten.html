@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 手写涂鸦风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+
+:root { --bg:#fdf6e3; --paper:#fef9ec; --text:#3c3836; --text2:#7c6f64; --accent:#cc241d; --accent2:#076678; --accent3:#d79921; --accent4:#689d6a; --line:#e8dcc8; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Patrick Hand',cursive; font-size:16px; -webkit-font-smoothing:antialiased; }
+
+/* Notebook lines */
+.notebook { background:var(--paper); background-image:repeating-linear-gradient(transparent,transparent 31px,var(--line) 31px,var(--line) 32px); max-width:800px; margin:0 auto; padding:48px 48px 48px 72px; position:relative; min-height:100vh; }
+.notebook::before { content:''; position:absolute; left:56px; top:0; bottom:0; width:2px; background:var(--accent); opacity:0.3; }
+
+.hero { margin-bottom:48px; }
+.hero-label { font-family:'Caveat',cursive; font-size:14px; color:var(--accent2); margin-bottom:8px; }
+.hero-title { font-family:'Caveat',cursive; font-size:clamp(48px,8vw,80px); font-weight:700; line-height:1; }
+.hero-title span { color:var(--accent); }
+.hero-sub { font-size:16px; color:var(--text2); max-width:400px; margin-top:12px; line-height:1.8; }
+
+.section { margin-bottom:48px; }
+.section h2 { font-family:'Caveat',cursive; font-size:32px; font-weight:600; margin-bottom:16px; color:var(--accent2); text-decoration:underline; text-decoration-color:var(--accent3); text-underline-offset:4px; }
+
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:48px; }
+.stat { text-align:center; padding:16px; border:2px dashed var(--line); border-radius:8px; }
+.stat .val { font-family:'Caveat',cursive; font-size:40px; font-weight:700; line-height:1; }
+.stat:nth-child(1) .val { color:var(--accent); }
+.stat:nth-child(2) .val { color:var(--accent2); }
+.stat:nth-child(3) .val { color:var(--accent3); }
+.stat:nth-child(4) .val { color:var(--accent4); }
+.stat .lbl { font-size:13px; color:var(--text2); margin-top:4px; }
+
+.cat-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.cat { display:flex; align-items:baseline; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--line); }
+.cat .name { font-family:'Caveat',cursive; font-size:22px; font-weight:600; }
+.cat .cn { font-size:13px; color:var(--text2); margin-left:4px; }
+.cat .num { font-family:'Caveat',cursive; font-size:28px; font-weight:700; color:var(--accent); }
+
+.tl-list { display:flex; flex-direction:column; gap:4px; }
+.tl-item { display:flex; align-items:center; gap:16px; }
+.tl-item .date { font-size:14px; color:var(--text2); width:50px; }
+.tl-item .bar { flex:1; height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+.tl-item .fill { height:100%; background:var(--accent4); border-radius:4px; }
+.tl-item .dur { font-size:13px; color:var(--text2); width:60px; text-align:right; }
+
+.proj-list { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.proj { padding:16px; border:2px solid var(--line); border-radius:12px; }
+.proj h3 { font-family:'Caveat',cursive; font-size:24px; font-weight:600; margin-bottom:4px; }
+.proj .meta { font-size:13px; color:var(--text2); }
+
+.tool-list { display:flex; flex-direction:column; gap:4px; }
+.tool { display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px dotted var(--line); }
+.tool .tname { font-family:'Caveat',cursive; font-size:20px; font-weight:600; }
+.tool .tcount { font-family:'Caveat',cursive; font-size:24px; color:var(--accent2); }
+
+footer { padding:24px 0; text-align:center; font-family:'Caveat',cursive; font-size:14px; color:var(--text2); border-top:2px dashed var(--line); margin-top:48px; }
+</style>
+</head>
+<body>
+<div class="notebook">
+<section class="hero"><div class="hero-label">~ NoEffortWasted ~</div><h1 class="hero-title">寸功<span>不废</span></h1><p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p></section>
+
+<div class="stats">
+  <div class="stat"><div class="val">40</div><div class="lbl">会话</div></div>
+  <div class="stat"><div class="val">30,372</div><div class="lbl">消息</div></div>
+  <div class="stat"><div class="val">9,505</div><div class="lbl">工具调用</div></div>
+  <div class="stat"><div class="val">74h</div><div class="lbl">投入时间</div></div>
+</div>
+
+<div class="section"><h2>六维分类</h2><div class="cat-list">
+  <div class="cat"><span><span class="name">Core</span><span class="cn">核心交互</span></span><span class="num">4,956</span></div>
+  <div class="cat"><span><span class="name">Tools</span><span class="cn">工具使用</span></span><span class="num">3,812</span></div>
+  <div class="cat"><span><span class="name">Skills</span><span class="cn">技能调用</span></span><span class="num">428</span></div>
+  <div class="cat"><span><span class="name">Memory</span><span class="cn">记忆管理</span></span><span class="num">186</span></div>
+  <div class="cat"><span><span class="name">Hooks</span><span class="cn">钩子事件</span></span><span class="num">94</span></div>
+  <div class="cat"><span><span class="name">Prompts</span><span class="cn">提示词工程</span></span><span class="num">29</span></div>
+</div></div>
+
+<div class="section"><h2>每日投入</h2><div class="tl-list">
+  <div class="tl-item"><span class="date">05-20</span><span class="bar"><span class="fill" style="width:85%"></span></span><span class="dur">6h 22m</span></div>
+  <div class="tl-item"><span class="date">05-19</span><span class="bar"><span class="fill" style="width:100%"></span></span><span class="dur">7h 28m</span></div>
+  <div class="tl-item"><span class="date">05-18</span><span class="bar"><span class="fill" style="width:72%"></span></span><span class="dur">5h 24m</span></div>
+  <div class="tl-item"><span class="date">05-17</span><span class="bar"><span class="fill" style="width:45%"></span></span><span class="dur">3h 21m</span></div>
+  <div class="tl-item"><span class="date">05-16</span><span class="bar"><span class="fill" style="width:60%"></span></span><span class="dur">4h 30m</span></div>
+  <div class="tl-item"><span class="date">05-15</span><span class="bar"><span class="fill" style="width:30%"></span></span><span class="dur">2h 15m</span></div>
+  <div class="tl-item"><span class="date">05-14</span><span class="bar"><span class="fill" style="width:55%"></span></span><span class="dur">4h 06m</span></div>
+  <div class="tl-item"><span class="date">05-13</span><span class="bar"><span class="fill" style="width:20%"></span></span><span class="dur">1h 30m</span></div>
+</div></div>
+
+<div class="section"><h2>项目履历</h2><div class="proj-list">
+  <div class="proj"><h3>NoEffortWasted</h3><div class="meta">40 sessions · 74h</div></div>
+  <div class="proj"><h3>StarYi</h3><div class="meta">18 sessions · 32h</div></div>
+  <div class="proj"><h3>MetaVault</h3><div class="meta">12 sessions · 18h</div></div>
+  <div class="proj"><h3>OfferManager</h3><div class="meta">8 sessions · 9h</div></div>
+</div></div>
+
+<div class="section"><h2>工具排行</h2><div class="tool-list">
+  <div class="tool"><span class="tname">Bash</span><span class="tcount">3,241</span></div>
+  <div class="tool"><span class="tname">Read</span><span class="tcount">2,332</span></div>
+  <div class="tool"><span class="tname">Edit</span><span class="tcount">1,880</span></div>
+  <div class="tool"><span class="tname">Write</span><span class="tcount">1,133</span></div>
+  <div class="tool"><span class="tname">Grep</span><span class="tcount">712</span></div>
+  <div class="tool"><span class="tname">Glob</span><span class="tcount">389</span></div>
+  <div class="tool"><span class="tname">Agent</span><span class="tcount">258</span></div>
+</div></div>
+
+<footer>~ NoEffortWasted · 寸功不废 ~</footer>
+</div>
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸功不废 — 动态排版风</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #f0ece2;
+  --text: #1a1a1a;
+  --text2: #888;
+  --accent: #ff3d00;
+  --accent2: #1a1a1a;
+  --stripe: #1a1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Marquee ── */
+.marquee {
+  background: var(--stripe);
+  color: var(--bg);
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── Hero ── */
+.hero {
+  padding: 80px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(80px, 15vw, 200px);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.hero-title .line2 {
+  display: block;
+  color: var(--accent);
+  -webkit-text-stroke: 2px var(--accent);
+}
+
+.hero-sub {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 24px;
+  max-width: 400px;
+  line-height: 1.8;
+}
+
+/* ── Diagonal Divider ── */
+.divider {
+  height: 60px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stripe),
+    var(--stripe) 10px,
+    var(--bg) 10px,
+    var(--bg) 20px
+  );
+}
+
+/* ── Stats ── */
+.stats-section {
+  padding: 48px 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.stat-item {
+  padding: 32px;
+  text-align: center;
+  border-right: 2px solid var(--text);
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-item .stat-value {
+  font-family: 'Anton', sans-serif;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-item:nth-child(odd) .stat-value { color: var(--accent); }
+.stat-item:nth-child(even) .stat-value { color: var(--accent2); }
+
+.stat-item .stat-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-top: 8px;
+}
+
+/* ── Categories ── */
+.cat-section {
+  padding: 48px 32px;
+  background: var(--accent2);
+  color: var(--bg);
+}
+
+.cat-section h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.cat-cell {
+  padding: 24px;
+  border: 1px solid rgba(240,236,226,0.2);
+  text-align: center;
+}
+
+.cat-cell .cat-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.cat-cell .cat-num {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  color: var(--accent);
+}
+
+/* ── Timeline ── */
+.tl-section {
+  padding: 48px 32px;
+}
+
+.tl-section h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.tl-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 160px;
+}
+
+.tl-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.tl-col .bar {
+  width: 100%;
+  background: var(--accent);
+  min-height: 4px;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+}
+
+.tl-col .day {
+  font-size: 10px;
+  color: var(--text2);
+  margin-top: 8px;
+}
+
+/* ── Projects ── */
+.proj-section {
+  padding: 48px 32px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.proj-section h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.proj-card {
+  padding: 24px;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.proj-card h3 {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.proj-card .proj-meta {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ── Tools ── */
+.tools-section {
+  padding: 48px 32px;
+}
+
+.tools-section h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--text);
+}
+
+.tool-item .tname {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.tool-item .tcount {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  color: var(--accent);
+}
+
+/* ── Footer ── */
+footer {
+  padding: 24px 32px;
+  background: var(--accent2);
+  color: var(--bg);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-inner">寸功不废 · NOEFFORTWASTED · 每一分钟投入都被记录 · 不会被浪费 · 每一份努力都沉淀为新成果 · 寸功不废 · NOEFFORTWASTED · 每一分钟投入都被记录 · 不会被浪费 · 每一份努力都沉淀为新成果 ·&nbsp;</div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <h1 class="hero-title">寸功<span class="line2">不废</span></h1>
+  <p class="hero-sub">你的每一分钟投入，都会被记录，不会被浪费。每一份努力都沉淀为新成果。</p>
+</section>
+
+<!-- Divider -->
+<div class="divider"></div>
+
+<!-- Stats -->
+<div class="stats-section">
+  <div class="stat-item"><div class="stat-value">40</div><div class="stat-label">Sessions</div></div>
+  <div class="stat-item"><div class="stat-value">30,372</div><div class="stat-label">Messages</div></div>
+  <div class="stat-item"><div class="stat-value">9,505</div><div class="stat-label">Tool Calls</div></div>
+  <div class="stat-item"><div class="stat-value">74h</div><div class="stat-label">Duration</div></div>
+</div>
+
+<!-- Categories -->
+<div class="cat-section">
+  <h2>Classification</h2>
+  <div class="cat-grid">
+    <div class="cat-cell"><div class="cat-name">Core</div><div class="cat-num">4,956</div></div>
+    <div class="cat-cell"><div class="cat-name">Tools</div><div class="cat-num">3,812</div></div>
+    <div class="cat-cell"><div class="cat-name">Skills</div><div class="cat-num">428</div></div>
+    <div class="cat-cell"><div class="cat-name">Memory</div><div class="cat-num">186</div></div>
+    <div class="cat-cell"><div class="cat-name">Hooks</div><div class="cat-num">94</div></div>
+    <div class="cat-cell"><div class="cat-name">Prompts</div><div class="cat-num">29</div></div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<div class="tl-section">
+  <h2>Daily Investment</h2>
+  <div class="tl-chart">
+    <div class="tl-col"><div class="bar" style="height:20%"></div><div class="day">13</div></div>
+    <div class="tl-col"><div class="bar" style="height:55%"></div><div class="day">14</div></div>
+    <div class="tl-col"><div class="bar" style="height:30%"></div><div class="day">15</div></div>
+    <div class="tl-col"><div class="bar" style="height:60%"></div><div class="day">16</div></div>
+    <div class="tl-col"><div class="bar" style="height:45%"></div><div class="day">17</div></div>
+    <div class="tl-col"><div class="bar" style="height:72%"></div><div class="day">18</div></div>
+    <div class="tl-col"><div class="bar" style="height:100%"></div><div class="day">19</div></div>
+    <div class="tl-col"><div class="bar" style="height:85%"></div><div class="day">20</div></div>
+  </div>
+</div>
+
+<!-- Projects -->
+<div class="proj-section">
+  <h2>Projects</h2>
+  <div class="proj-grid">
+    <div class="proj-card"><h3>NoEffortWasted</h3><div class="proj-meta">40 sessions · 74h · 05-13 → 05-20</div></div>
+    <div class="proj-card"><h3>StarYi</h3><div class="proj-meta">18 sessions · 32h · 05-08 → 05-12</div></div>
+    <div class="proj-card"><h3>MetaVault</h3><div class="proj-meta">12 sessions · 18h · 04-28 → 05-07</div></div>
+    <div class="proj-card"><h3>OfferManager</h3><div class="proj-meta">8 sessions · 9h · 04-25 → 04-27</div></div>
+  </div>
+</div>
+
+<!-- Tools -->
+<div class="tools-section">
+  <h2>Tool Usage</h2>
+  <div class="tool-list">
+    <div class="tool-item"><span class="tname">Bash</span><span class="tcount">3,241</span></div>
+    <div class="tool-item"><span class="tname">Read</span><span class="tcount">2,332</span></div>
+    <div class="tool-item"><span class="tname">Edit</span><span class="tcount">1,880</span></div>
+    <div class="tool-item"><span class="tname">Write</span><span class="tcount">1,133</span></div>
+    <div class="tool-item"><span class="tname">Grep</span><span class="tcount">712</span></div>
+    <div class="tool-item"><span class="tname">Glob</span><span class="tcount">389</span></div>
+    <div class="tool-item"><span class="tname">Agent</span><span class="tcount">258</span></div>
+  </div>
+</div>
+
+<footer>NoEffortWasted · 寸功不废 · 2026</footer>
+
+</body>
+</html>
