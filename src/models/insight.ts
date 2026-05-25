@@ -1,3 +1,5 @@
+import { AhaMoment } from './aha-moment';
+
 /** 协作效率报告 */
 export interface EfficiencyReport {
   /** 指令质量评分 (0-1)，高质量 prompt 占比 */
@@ -23,6 +25,22 @@ export interface RetryPattern {
   projectPath?: string;
 }
 
+/** 修复步骤 */
+export interface FixStep {
+  type: 'error' | 'agent_retry' | 'user_feedback' | 'agent_fix';
+  summary: string;
+  timestamp: string;
+}
+
+/** 修复链条 */
+export interface FixChain {
+  errorPattern: string;
+  steps: FixStep[];
+  resolved: boolean;
+  totalTimeMs: number;
+  projectPath?: string;
+}
+
 /** 解决模式报告 */
 export interface PatternReport {
   /** Assistant 自主修复数 */
@@ -35,6 +53,8 @@ export interface PatternReport {
   avgFixTimeMs: number;
   /** 反复试错的具体模式 */
   retryPatterns: RetryPattern[];
+  /** 修复链条 */
+  fixChains: FixChain[];
 }
 
 /** 项目活跃阶段 */
@@ -59,4 +79,5 @@ export interface InsightSummary {
   efficiency: EfficiencyReport;
   patterns: PatternReport;
   maturity: MaturityReport;
+  ahaMoments: AhaMoment[];
 }

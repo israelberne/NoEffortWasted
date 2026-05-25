@@ -134,6 +134,76 @@ describe('InsightEngine', () => {
       expect(result.selfFixCount).toBe(0);
       expect(result.guidedFixCount).toBe(0);
       expect(result.retryLoopCount).toBe(0);
+      expect(result.fixChains).toHaveLength(0);
+    });
+
+    it('extracts fix chain for self-fix', () => {
+      const msgs: Message[] = [
+        { id: 'm-1', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:00:00Z', content: 'Error: module not found', isError: true },
+        { id: 'm-2', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:01:00Z', content: '已修复这个问题' },
+      ];
+      const session = makeSession({ messages: msgs });
+      const engine = new InsightEngine();
+      const result = engine.analyzePatterns([session]);
+      expect(result.fixChains).toHaveLength(1);
+      const chain = result.fixChains[0];
+      expect(chain.resolved).toBe(true);
+      expect(chain.steps[0].type).toBe('error');
+      expect(chain.steps[1].type).toBe('agent_fix');
+    });
+
+    it('extracts fix chain with user feedback', () => {
+      const msgs: Message[] = [
+        { id: 'm-1', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:00:00Z', content: 'Error: connection failed', isError: true },
+        { id: 'm-2', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:01:00Z', content: '正在排查' },
+        { id: 'm-3', sessionId: 's-1', type: MessageType.User, timestamp: '2026-05-01T10:02:00Z', content: '路径不对，应该是src/app.ts而不是dist/app.ts' },
+        { id: 'm-4', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:03:00Z', content: '已修复' },
+      ];
+      const session = makeSession({ messages: msgs });
+      const engine = new InsightEngine();
+      const result = engine.analyzePatterns([session]);
+      expect(result.fixChains).toHaveLength(1);
+      const chain = result.fixChains[0];
+      expect(chain.resolved).toBe(true);
+      expect(chain.steps).toHaveLength(4);
+      expect(chain.steps[0].type).toBe('error');
+      expect(chain.steps[1].type).toBe('agent_retry');
+      expect(chain.steps[2].type).toBe('user_feedback');
+      expect(chain.steps[3].type).toBe('agent_fix');
+    });
+
+    it('extracts unresolved fix chain', () => {
+      const msgs: Message[] = [
+        { id: 'm-1', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:00:00Z', content: 'Error: timeout', isError: true },
+        { id: 'm-2', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:01:00Z', content: '正在排查' },
+      ];
+      const session = makeSession({ messages: msgs });
+      const engine = new InsightEngine();
+      const result = engine.analyzePatterns([session]);
+      expect(result.fixChains).toHaveLength(1);
+      expect(result.fixChains[0].resolved).toBe(false);
+    });
+
+    it('extracts retry loop with repeated errors', () => {
+      const msgs: Message[] = [
+        { id: 'm-1', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:00:00Z', content: 'Error: build failed', isError: true },
+        { id: 'm-2', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:01:00Z', content: '重新编译' },
+        { id: 'm-3', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:02:00Z', content: 'Error: build failed', isError: true },
+        { id: 'm-4', sessionId: 's-1', type: MessageType.User, timestamp: '2026-05-01T10:03:00Z', content: '依赖没装，先npm install' },
+        { id: 'm-5', sessionId: 's-1', type: MessageType.Assistant, timestamp: '2026-05-01T10:04:00Z', content: '已修复' },
+      ];
+      const session = makeSession({ messages: msgs });
+      const engine = new InsightEngine();
+      const result = engine.analyzePatterns([session]);
+      expect(result.fixChains).toHaveLength(1);
+      const chain = result.fixChains[0];
+      expect(chain.steps).toHaveLength(5);
+      expect(chain.steps[0].type).toBe('error');
+      expect(chain.steps[1].type).toBe('agent_retry');
+      expect(chain.steps[2].type).toBe('error');
+      expect(chain.steps[3].type).toBe('user_feedback');
+      expect(chain.steps[4].type).toBe('agent_fix');
+      expect(chain.resolved).toBe(true);
     });
   });
 
@@ -181,6 +251,9 @@ describe('InsightEngine', () => {
       const result = engine.generateInsights([session]);
       expect(result.efficiency).toBeDefined();
       expect(result.patterns).toBeDefined();
+      expect(result.maturity).toBeDefined();
+      expect(result.ahaMoments).toBeDefined();
+      expect(Array.isArray(result.ahaMoments)).toBe(true);
       expect(result.maturity).toBeDefined();
       expect(result.efficiency.avgPromptQuality).toBeGreaterThan(0);
     });

@@ -8,10 +8,10 @@ AI 编程智能体实践记录与作品集生成工具。
 
 - 扫描 Claude Code 会话数据，按 6 维分类体系归类
 - 按日期 / 项目 / 总览聚合统计（跨日会话精确归日）
-- 洞察引擎：协作效率评估、解决模式分析、项目成熟度评估
+- 洞察引擎：协作效率评估、解决模式分析、项目成熟度评估、Aha时刻检测
 - 生成 Markdown 报告与作品集 + 洞察分析报告
-- 提供 Web 服务可视化查看（Bento 卡片风仪表盘 + 8 页 hash 路由）
-- 双时长指标：AI 处理时间（totalDurationMs）+ 挂钟时间（wallClockMs）
+- 提供 Web 服务可视化查看（Bento 卡片风仪表盘 + 10 页 hash 路由）
+- 双时长指标：AI 处理时间（前端展示）+ 挂钟时间（API 返回但前端不展示）
 - 文件缓存增量扫描，include/exclude 项目配置过滤
 
 ## 安装
@@ -27,7 +27,7 @@ npm run build    # 编译 TypeScript
 npm run scan     # 扫描数据并生成报告
 npm run serve    # 扫描 + 启动 Web 服务（默认端口 3456）
 npm run insight  # 只生成洞察分析报告
-npm test         # 运行 Jest 测试（14 套件 130 测试）
+npm test         # 运行 Jest 测试（15 套件 141 测试）
 ```
 
 ## 配置
@@ -74,6 +74,8 @@ npm test         # 运行 Jest 测试（14 套件 130 测试）
 | `#projects` | 项目 bento grid（全屏） | 缓存 portfolio.projects |
 | `#project/:name` | 项目详情 + 会话列表（限宽） | 缓存 projects + fetch sessions |
 | `#session/:id` | 会话详情（限宽） | fetch `/api/sessions/:id` |
+| `#insight` | 洞察分析（全屏） | fetch `/api/insights` |
+| `#help` | 使用指南（全屏） | 无（静态内容） |
 
 ## 6 类分类体系
 
@@ -101,6 +103,8 @@ npm test         # 运行 Jest 测试（14 套件 130 测试）
 | 协作效率 | advancedToolUsage | 检测 Skill/PlanMode/Compact 工具调用 |
 | 解决模式 | selfFix/guidedFix | Error→Assistant含fix关键词=selfFix；Error→User指出→Assistant修复=guidedFix |
 | 解决模式 | retryLoopCount | 同项目同 error pattern 出现≥3次 |
+| 解决模式 | fixChains | 从error到resolved的完整修复链条（error/agent_retry/user_feedback/agent_fix） |
+| Aha时刻 | ahaMoments | 按日指标快照，7天滑窗对比找行为跃迁点（最多3个，score≥0.5） |
 | 项目成熟度 | activePhase | 会话日期密度：initial(≤3天)、iterative(密度>0.5)、maintenance(密度≤0.5) |
 | 项目成熟度 | editDepth | Edit 工具调用 top5 文件平均次数 |
 | 项目成熟度 | commitCount/hasPush | git log + git remote 检测 |

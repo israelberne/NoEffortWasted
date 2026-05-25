@@ -1,54 +1,44 @@
 import { Session, ProblemSolution } from '../models/session';
 import { Message, MessageType } from '../models/message';
-import { InsightSummary, EfficiencyReport, PatternReport, MaturityReport, ProjectMaturity, RetryPattern, ActivePhase } from '../models/insight';
+import { InsightSummary, EfficiencyReport, PatternReport, MaturityReport, ProjectMaturity, RetryPattern, ActivePhase, FixChain, FixStep } from '../models/insight';
 import { Classifier } from '../classifier/engine';
+import { isLowQualityPrompt, isHighQualityPrompt, countIterationRounds, findFixAfterError, extractErrorPattern, FIX_KEYWORDS, USER_PROBLEM_KEYWORDS } from './helpers';
+import { AhaDetector } from './aha-detector';
 import * as fs from 'fs';
 import * as child_process from 'child_process';
 import * as path from 'path';
 
-const LOW_QUALITY_KEYWORDS = ['继续', '再试', '改', '修', '好', '是的', 'ok', 'go', 'run', 'next', 'continue', '再', '对', '行'];
-const CODE_KEYWORDS = ['function', 'class', 'import', '=>', 'const ', 'let ', 'return ', 'interface ', 'type '];
-const FIX_KEYWORDS = ['fix', '修复', '解决', '已修', 'fixed', 'resolved', 'corrected'];
-const USER_PROBLEM_KEYWORDS = ['错误', 'bug', '不对', '问题', '报错', '失败', '异常', 'error', 'fail', 'wrong', 'broken'];
-
 export class InsightEngine {
-  /** 综合洞察 */
   generateInsights(sessions: Session[]): InsightSummary {
     return {
       efficiency: this.assessEfficiency(sessions),
       patterns: this.analyzePatterns(sessions),
       maturity: this.assessProjectMaturity(sessions),
+      ahaMoments: new AhaDetector().detectAhaMoments(sessions),
     };
   }
 
-  /** 协作效率评估 */
   assessEfficiency(sessions: Session[]): EfficiencyReport {
     let highQuality = 0;
     let midQuality = 0;
     let lowQuality = 0;
     const lowQualityPrompts: string[] = [];
-
     let totalRounds = 0;
-    let featureCount = 0;
 
     for (const session of sessions) {
       const userMsgs = session.messages.filter(m => m.type === MessageType.User && m.content.trim());
       for (const msg of userMsgs) {
         const content = msg.content.trim();
-        if (this.isLowQualityPrompt(content)) {
+        if (isLowQualityPrompt(content)) {
           lowQuality++;
           if (lowQualityPrompts.length < 20) lowQualityPrompts.push(content.slice(0, 50));
-        } else if (this.isHighQualityPrompt(content)) {
+        } else if (isHighQualityPrompt(content)) {
           highQuality++;
-          featureCount++;
         } else {
           midQuality++;
         }
       }
-
-      // 迭代轮次：User→Assistant 往返数
-      const rounds = this.countIterationRounds(session.messages);
-      totalRounds += rounds;
+      totalRounds += countIterationRounds(session.messages);
     }
 
     const total = highQuality + midQuality + lowQuality;
@@ -61,7 +51,6 @@ export class InsightEngine {
     };
   }
 
-  /** 解决模式分析 */
   analyzePatterns(sessions: Session[]): PatternReport {
     const classifier = new Classifier();
     const problems = classifier.extractProblems(sessions);
@@ -73,7 +62,6 @@ export class InsightEngine {
     let fixedCount = 0;
     const retryPatterns: RetryPattern[] = [];
 
-    // 按项目分组问题
     const byProject = new Map<string, ProblemSolution[]>();
     for (const p of problems) {
       const key = p.projectPath || 'unknown';
@@ -81,11 +69,10 @@ export class InsightEngine {
       byProject.get(key)!.push(p);
     }
 
-    // 检测反复试错
     for (const [, projProblems] of Array.from(byProject)) {
       const errorPatterns = new Map<string, number>();
       for (const p of projProblems) {
-        const pattern = this.extractErrorPattern(p.problem);
+        const pattern = extractErrorPattern(p.problem);
         if (pattern) {
           errorPatterns.set(pattern, (errorPatterns.get(pattern) || 0) + 1);
         }
@@ -98,7 +85,7 @@ export class InsightEngine {
       }
     }
 
-    // 分类修复路径 + 计算修复耗时
+    const fixChains: FixChain[] = [];
     for (const session of sessions) {
       const errorIndices: number[] = [];
       for (let i = 0; i < session.messages.length; i++) {
@@ -106,8 +93,7 @@ export class InsightEngine {
       }
 
       for (const errIdx of errorIndices) {
-        const errMsg = session.messages[errIdx];
-        const fixInfo = this.findFixAfterError(session.messages, errIdx);
+        const fixInfo = findFixAfterError(session.messages, errIdx);
         if (fixInfo.fixed) {
           if (fixInfo.selfFix) selfFixCount++;
           else guidedFixCount++;
@@ -115,6 +101,8 @@ export class InsightEngine {
           fixedCount++;
         }
       }
+
+      fixChains.push(...this.extractFixChains(session));
     }
 
     return {
@@ -123,10 +111,10 @@ export class InsightEngine {
       retryLoopCount,
       avgFixTimeMs: fixedCount > 0 ? totalFixTimeMs / fixedCount : 0,
       retryPatterns,
+      fixChains,
     };
   }
 
-  /** 项目成熟度评估 */
   assessProjectMaturity(sessions: Session[]): MaturityReport {
     const byProject = new Map<string, Session[]>();
     for (const session of sessions) {
@@ -141,39 +129,13 @@ export class InsightEngine {
       const { commitCount, hasPush } = this.getGitInfo(projectPath);
       const activePhase = this.detectActivePhase(projSessions);
       const editDepth = this.calcEditDepth(projSessions);
-
       projects.push({ name, commitCount, hasPush, activePhase, editDepth });
     }
 
     return { projects };
   }
 
-  // --- 私有方法 ---
-
-  private isLowQualityPrompt(content: string): boolean {
-    if (content.length > 10) return false;
-    const lower = content.toLowerCase().trim();
-    return LOW_QUALITY_KEYWORDS.some(kw => lower === kw || lower.startsWith(kw));
-  }
-
-  private isHighQualityPrompt(content: string): boolean {
-    if (content.includes('/') || content.includes('\\')) return true;
-    if (CODE_KEYWORDS.some(kw => content.includes(kw))) return true;
-    if (content.length >= 30 && !this.isLowQualityPrompt(content)) return true;
-    return false;
-  }
-
-  private countIterationRounds(messages: Message[]): number {
-    let rounds = 0;
-    let lastType: string | null = null;
-    for (const msg of messages) {
-      if (msg.type === MessageType.User || msg.type === MessageType.Assistant) {
-        if (msg.type !== lastType) rounds++;
-        lastType = msg.type;
-      }
-    }
-    return Math.max(0, Math.floor(rounds / 2));
-  }
+  // --- 私有方法（仅 InsightEngine 专用）---
 
   private detectAdvancedUsage(sessions: Session[]): { skill: boolean; planMode: boolean; compact: boolean } {
     let skill = false;
@@ -198,36 +160,73 @@ export class InsightEngine {
     return { skill, planMode, compact };
   }
 
-  private findFixAfterError(messages: Message[], errorIdx: number): { fixed: boolean; selfFix: boolean; timeToFixMs: number } {
-    const errMsg = messages[errorIdx];
-    const errTime = errMsg.timestamp ? new Date(errMsg.timestamp).getTime() : 0;
+  private extractFixChains(session: Session): FixChain[] {
+    const messages = session.messages;
+    const chains: FixChain[] = [];
+    const visited = new Set<number>();
 
-    for (let i = errorIdx + 1; i < Math.min(errorIdx + 10, messages.length); i++) {
-      const msg = messages[i];
-      const content = msg.content.toLowerCase();
-      if (msg.type === MessageType.Assistant && FIX_KEYWORDS.some(kw => content.includes(kw))) {
-        return { fixed: true, selfFix: true, timeToFixMs: msg.timestamp ? new Date(msg.timestamp).getTime() - errTime : 0 };
-      }
-      if (msg.type === MessageType.User) {
-        if (USER_PROBLEM_KEYWORDS.some(kw => content.includes(kw))) {
-          // User 指出了问题，继续看后面是否修复
-          for (let j = i + 1; j < Math.min(i + 5, messages.length); j++) {
-            const m2 = messages[j];
-            if (m2.type === MessageType.Assistant && FIX_KEYWORDS.some(kw => m2.content.toLowerCase().includes(kw))) {
-              return { fixed: true, selfFix: false, timeToFixMs: m2.timestamp ? new Date(m2.timestamp).getTime() - errTime : 0 };
-            }
+    for (let i = 0; i < messages.length; i++) {
+      if (!messages[i].isError || visited.has(i)) continue;
+
+      const errorPattern = extractErrorPattern(messages[i].content) || messages[i].content.slice(0, 50);
+      const steps: FixStep[] = [];
+      const startTime = messages[i].timestamp ? new Date(messages[i].timestamp).getTime() : 0;
+
+      steps.push({ type: 'error', summary: messages[i].content.slice(0, 80), timestamp: messages[i].timestamp || '' });
+      visited.add(i);
+
+      let resolved = false;
+      let endTime = startTime;
+
+      for (let j = i + 1; j < Math.min(i + 20, messages.length); j++) {
+        const msg = messages[j];
+        const content = msg.content.toLowerCase();
+        const ts = msg.timestamp || '';
+        const tsMs = msg.timestamp ? new Date(msg.timestamp).getTime() : 0;
+
+        if (msg.isError) {
+          if (this.isSimilarError(messages[i].content, msg.content)) {
+            visited.add(j);
+            steps.push({ type: 'error', summary: msg.content.slice(0, 80), timestamp: ts });
+            continue;
+          }
+          break;
+        }
+
+        if (msg.type === MessageType.Assistant) {
+          if (FIX_KEYWORDS.some(kw => content.includes(kw))) {
+            steps.push({ type: 'agent_fix', summary: msg.content.slice(0, 80), timestamp: ts });
+            resolved = true;
+            endTime = tsMs;
+            break;
+          }
+          if (steps.length > 0) {
+            steps.push({ type: 'agent_retry', summary: msg.content.slice(0, 80), timestamp: ts });
           }
         }
-        break;
+
+        if (msg.type === MessageType.User) {
+          if (USER_PROBLEM_KEYWORDS.some(kw => content.includes(kw))) {
+            steps.push({ type: 'user_feedback', summary: msg.content.slice(0, 80), timestamp: ts });
+          } else if (content.trim().length > 10) {
+            steps.push({ type: 'user_feedback', summary: msg.content.slice(0, 80), timestamp: ts });
+          }
+        }
+      }
+
+      if (steps.length > 1) {
+        chains.push({ errorPattern, steps, resolved, totalTimeMs: endTime > startTime ? endTime - startTime : 0, projectPath: session.projectPath });
       }
     }
-    return { fixed: false, selfFix: false, timeToFixMs: 0 };
+
+    return chains;
   }
 
-  private extractErrorPattern(problem: string): string | null {
-    const lower = problem.toLowerCase();
-    const match = lower.match(/(?:error|错误|失败|fail|exception)[^\n]{0,40}/);
-    return match ? match[0] : null;
+  private isSimilarError(err1: string, err2: string): boolean {
+    const p1 = extractErrorPattern(err1);
+    const p2 = extractErrorPattern(err2);
+    if (!p1 || !p2) return false;
+    return p1 === p2;
   }
 
   private getGitInfo(projectPath: string): { commitCount: number; hasPush: boolean } {
@@ -252,10 +251,8 @@ export class InsightEngine {
     const last = dates[dates.length - 1];
     const daySpan = (new Date(last).getTime() - new Date(first).getTime()) / 86400000 + 1;
     if (daySpan <= 3) return 'initial';
-    // 均匀度：日期数 / 跨度天数
     const uniqueDays = new Set(dates).size;
-    const density = uniqueDays / daySpan;
-    return density > 0.5 ? 'iterative' : 'maintenance';
+    return (uniqueDays / daySpan) > 0.5 ? 'iterative' : 'maintenance';
   }
 
   private calcEditDepth(sessions: Session[]): number {

@@ -67,8 +67,9 @@ function makeAppData() {
 
   return { sessions, dailySummaries, portfolio, insights: {
     efficiency: { avgPromptQuality: 0.5, avgIterationRounds: 2, advancedToolUsage: { skill: false, planMode: false, compact: false }, avgSessionLength: 10, lowQualityPrompts: [] },
-    patterns: { selfFixCount: 0, guidedFixCount: 0, retryLoopCount: 0, avgFixTimeMs: 0, retryPatterns: [] },
+    patterns: { selfFixCount: 0, guidedFixCount: 0, retryLoopCount: 0, avgFixTimeMs: 0, retryPatterns: [], fixChains: [] },
     maturity: { projects: [] },
+    ahaMoments: [],
   } };
 }
 

@@ -34,16 +34,19 @@ src/
 │   ├── daily-summary.ts  # 日汇总（含 wallClockMs）
 │   ├── project-summary.ts # 项目汇总 + Portfolio（含 wallClockMs）
 │   └── insight.ts        # 洞察数据模型
+│   └── aha-moment.ts     # Aha时刻数据模型
 ├── classifier/           # 6 类分类引擎
 │   ├── engine.ts         # 分类主引擎 + 关键信息提取
 │   └── rules/tools.ts    # 分类规则（Memory/Prompts 优先于 BUILTIN_TOOLS）
 ├── insight/              # 洞察引擎（规则驱动）
-│   └── engine.ts         # 协作效率/解决模式/项目成熟度
+│   ├── engine.ts         # 协作效率/解决模式/项目成熟度/Aha时刻
+│   ├── aha-detector.ts   # Aha时刻检测（滑窗对比+加权评分）
+│   └── helpers.ts        # 共享纯函数（指令质量/迭代轮次/修复检测/关键词）
 ├── aggregator/           # 数据聚合（按日期/项目/总览）
 │   ├── daily.ts          # 日聚合
 │   └── portfolio.ts      # 项目 + 总览聚合
 ├── report/markdown/      # Markdown 报告生成
-│   ├── helpers.ts        # formatDuration + formatDurationDual
+│   ├── helpers.ts        # formatDuration
 │   ├── daily-report.ts   # 日报告
 │   ├── portfolio.ts      # 作品集报告
 │   └── insight-report.ts # 洞察报告
@@ -51,7 +54,7 @@ src/
     ├── server.ts         # Express 服务（serve concepts/ HTML）
     └── api/routes.ts     # API 路由
 concepts/                 # UI 设计原型（HTML 单文件，浏览器直接打开）
-tests/                    # Jest 测试（14 套件 130 测试）
+tests/                    # Jest 测试（15 套件 141 测试）
 ```
 
 ## 命令
@@ -81,7 +84,7 @@ npm test         # 运行 Jest 测试
 
 ## 前端路由
 
-首页直接 serve `concepts/concept-04-bento-v4.html`，使用 hash 路由：
+首页直接 serve `concepts/concept-04-bento-v4.html`，使用 hash 路由（10 个视图）：
 
 | Hash | 视图 | 数据来源 |
 |------|------|----------|
@@ -93,6 +96,8 @@ npm test         # 运行 Jest 测试
 | `#projects` | 项目 bento grid（全屏） | 缓存 portfolio.projects |
 | `#project/:name` | 项目详情 + 会话列表（限宽） | 缓存 projects + fetch sessions |
 | `#session/:id` | 会话详情（限宽） | fetch `/api/sessions/:id` |
+| `#insight` | 洞察分析（全屏） | fetch `/api/insights` |
+| `#help` | 使用指南（全屏） | 无（静态内容） |
 
 ## 6 类分类体系
 
@@ -111,10 +116,10 @@ npm test         # 运行 Jest 测试
 
 ## 双时长指标
 
-- **totalDurationMs**：AI 处理时间（turn_duration.durationMs 累加）
-- **wallClockMs**：总时长（endTime - startTime）
+- **totalDurationMs**：AI 处理时间（turn_duration.durationMs 累加）— 前端展示
+- **wallClockMs**：挂钟时间（endTime - startTime）— API 返回但前端不展示
 
-API 返回中同时提供 `duration`（中文长格式）和 `durationShort`（短格式如 `1h 15m`），以及 `wallClock`（短格式总时长）。
+API 返回中同时提供 `duration`（中文长格式）和 `durationShort`（短格式如 `1h 15m`），以及 `wallClock`（短格式挂钟时间）。
 
 ## 配置
 
@@ -150,7 +155,7 @@ daily.ts 中 messageCount/toolCallCount/sessionCount 按消息/工具调用的 t
 
 ## 洞察引擎
 
-`InsightEngine` 输入 Session[]，输出 `InsightSummary`，包含三个模块：
+`InsightEngine` 输入 Session[]，输出 `InsightSummary`，包含四个模块：
 
 | 模块 | 指标 | 规则 |
 |------|------|------|
@@ -159,6 +164,8 @@ daily.ts 中 messageCount/toolCallCount/sessionCount 按消息/工具调用的 t
 | 协作效率 | advancedToolUsage | 检测 Skill/PlanMode/Compact 工具调用 |
 | 解决模式 | selfFix/guidedFix | Error→Assistant含fix关键词=selfFix；Error→User指出→Assistant修复=guidedFix |
 | 解决模式 | retryLoopCount | 同项目同error pattern 出现≥3次 |
+| 解决模式 | fixChains | 从error到resolved的完整修复链条，每步类型：error/agent_retry/user_feedback/agent_fix |
+| Aha时刻 | ahaMoments | 按日计算指标快照，7天滑窗前后对比，加权评分找行为跃迁日期（最多3个，score≥0.5） |
 | 项目成熟度 | activePhase | 会话日期密度：initial(≤3天)、iterative(密度>0.5)、maintenance(密度≤0.5) |
 | 项目成熟度 | editDepth | Edit工具调用 top5 文件平均次数 |
 | 项目成熟度 | commitCount/hasPush | git log + git remote 检测 |

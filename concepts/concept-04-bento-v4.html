@@ -43,6 +43,74 @@ body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',
 .card h2 { font-size:clamp(12px,1.2vw,16px); font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:clamp(12px,1.5vw,20px); }
 a.card:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(0,0,0,0.08); }
 
+/* Insight */
+.insight-stat { text-align:center; padding:clamp(16px,2vw,36px) clamp(12px,1.5vw,24px); }
+.insight-stat .val { font-family:'JetBrains Mono',monospace; font-size:clamp(24px,3vw,48px); font-weight:600; line-height:1; margin-bottom:6px; }
+.insight-stat .lbl { font-size:clamp(11px,1vw,14px); color:var(--text3); }
+
+.insight-ability { grid-column:span 2; }
+.ability-grid { display:flex; gap:10px; flex-wrap:wrap; }
+.ability-tag { font-family:'JetBrains Mono',monospace; font-size:clamp(12px,1.2vw,16px); font-weight:500; padding:6px 16px; border-radius:8px; background:var(--bg); color:var(--text3); }
+.ability-tag.on { color:var(--green); background:rgba(47,158,68,0.08); }
+.low-quality-list { display:flex; flex-wrap:wrap; gap:6px; }
+.lq-tag { font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 8px; border-radius:4px; background:rgba(232,89,12,0.08); color:var(--orange); }
+
+.insight-patterns { grid-column:span 2; }
+.fix-compare { display:flex; align-items:center; gap:clamp(12px,2vw,24px); }
+.fix-item { text-align:center; }
+.fix-num { font-family:'JetBrains Mono',monospace; font-size:clamp(28px,3.5vw,48px); font-weight:600; line-height:1; }
+.fix-label { font-size:clamp(11px,1vw,14px); color:var(--text3); margin-top:6px; }
+.fix-divider { width:1px; height:48px; background:var(--border); }
+.retry-list { display:flex; flex-direction:column; gap:6px; }
+.retry-row { display:flex; align-items:center; gap:12px; padding:8px 12px; border-radius:8px; background:var(--bg); font-size:13px; }
+.retry-err { flex:1; font-family:'JetBrains Mono',monospace; color:var(--red); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.retry-count { font-family:'JetBrains Mono',monospace; color:var(--text2); white-space:nowrap; }
+.retry-proj { font-size:12px; color:var(--text3); white-space:nowrap; }
+
+.insight-maturity { grid-column:span 2; }
+
+.aha-card { grid-column:1/-1; padding:clamp(24px,3vw,40px); }
+.aha-card h2 { margin-bottom:16px; }
+.aha-timeline { display:flex; align-items:center; gap:clamp(16px,2vw,32px); margin-bottom:16px; flex-wrap:wrap; }
+.aha-marker { display:flex; flex-direction:column; align-items:center; padding:12px 20px; border-radius:12px; background:rgba(232,89,12,0.08); border:2px solid var(--orange); }
+.aha-date { font-family:'JetBrains Mono',monospace; font-size:clamp(14px,1.5vw,20px); font-weight:600; color:var(--orange); }
+.aha-label { font-size:clamp(11px,1vw,14px); color:var(--text3); }
+.aha-summary { font-size:clamp(13px,1.2vw,16px); color:var(--text2); line-height:1.6; }
+.aha-changes { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.aha-change-tag { font-family:'JetBrains Mono',monospace; font-size:clamp(12px,1.1vw,14px); padding:4px 12px; border-radius:8px; }
+.aha-change-tag.improved { color:var(--green); background:rgba(47,158,68,0.08); }
+.aha-change-tag.regressed { color:var(--red); background:rgba(224,49,49,0.08); }
+.aha-before-after { display:flex; gap:clamp(12px,2vw,24px); }
+.aha-period { padding:16px; border-radius:12px; background:var(--bg); flex:1; }
+.aha-period .period-label { font-size:12px; color:var(--text3); margin-bottom:8px; }
+.aha-period .period-stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.aha-stat-item .stat-label { font-size:11px; color:var(--text3); }
+.aha-stat-item .stat-value { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; }
+
+.help-usage { grid-column:span 2; }
+.help-timeline { grid-column:span 2; }
+.help-category { grid-column:span 2; }
+.help-metric { grid-column:span 2; }
+.help-aha { grid-column:span 2; }
+.help-section { font-size:clamp(13px,1.2vw,15px); font-weight:600; color:var(--text); margin-bottom:10px; }
+.help-list { list-style:none; padding:0; margin:0; }
+.help-list li { font-size:clamp(12px,1.1vw,14px); color:var(--text2); line-height:1.8; padding-left:16px; position:relative; }
+.help-list li::before { content:''; position:absolute; left:0; top:10px; width:6px; height:6px; border-radius:50%; background:var(--orange); }
+.help-tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px; padding:2px 8px; border-radius:4px; background:rgba(232,89,12,0.08); color:var(--orange); margin-right:4px; }
+.help-step { display:flex; align-items:flex-start; gap:12px; margin-bottom:14px; }
+.help-step-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--orange); color:#fff; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.help-step-text { font-size:clamp(13px,1.2vw,15px); color:var(--text2); line-height:1.7; padding-top:3px; }
+.help-def { margin-bottom:12px; }
+.help-def-title { font-size:clamp(13px,1.2vw,15px); font-weight:600; color:var(--text); margin-bottom:2px; }
+.help-def-desc { font-size:clamp(12px,1.1vw,14px); color:var(--text2); line-height:1.6; }
+
+.maturity-table { width:100%; border-collapse:collapse; font-size:clamp(12px,1.1vw,14px); }
+.maturity-table th { text-align:left; font-weight:600; color:var(--text2); padding:8px 10px; border-bottom:2px solid var(--border); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; }
+.maturity-table td { padding:8px 10px; border-bottom:1px solid var(--border); }
+.maturity-table .proj-name { font-weight:500; }
+.maturity-table .mono { font-family:'JetBrains Mono',monospace; }
+.phase-tag { font-weight:600; font-size:clamp(11px,1vw,13px); }
+
 /* Hero */
 .hero { grid-column:1/-1; padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px); }
 .hero-title { font-size:clamp(36px,5vw,72px); font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:8px; }
@@ -196,11 +264,13 @@ footer { grid-column:1/-1; text-align:center; padding:clamp(16px,2vw,32px); font
   .bento { grid-template-columns:repeat(2,1fr); }
   .hero { grid-column:1/-1; }
   .stat { grid-column:span 1; }
+  .insight-stat { grid-column:span 1; }
   .categories { grid-column:span 1; }
   .cat-grid { grid-template-columns:1fr 1fr; }
   .timeline { grid-column:span 1; }
   .projects { grid-column:span 1; }
   .tools { grid-column:span 1; }
+  .insight-ability,.insight-patterns,.insight-maturity,.help-usage,.help-timeline,.help-category,.help-metric,.help-aha { grid-column:span 2; }
   footer { grid-column:1/-1; }
 }
 
@@ -209,11 +279,13 @@ footer { grid-column:1/-1; text-align:center; padding:clamp(16px,2vw,32px); font
   .bento { grid-template-columns:1fr 1fr; }
   .hero { grid-column:1/-1; }
   .stat { grid-column:span 1; }
+  .insight-stat { grid-column:span 1; }
   .categories { grid-column:1/-1; }
   .cat-grid { grid-template-columns:1fr 1fr; }
   .timeline { grid-column:1/-1; }
   .projects { grid-column:1/-1; }
   .tools { grid-column:1/-1; }
+  .insight-ability,.insight-patterns,.insight-maturity,.help-usage,.help-timeline,.help-category,.help-metric,.help-aha { grid-column:1/-1; }
   footer { grid-column:1/-1; }
 
   .hamburger { display:flex; }
@@ -253,6 +325,8 @@ footer { grid-column:1/-1; text-align:center; padding:clamp(16px,2vw,32px); font
       <a href="#categories">分类</a>
       <a href="#timeline">时间线</a>
       <a href="#projects">项目</a>
+      <a href="#insight">洞察</a>
+      <a href="#help">帮助</a>
     </div>
   </div>
 </nav>
@@ -294,7 +368,7 @@ function trunc(s, max) {
 
 // ── Router ──
 const Router = {
-  navMap: { overview:'总览', categories:'分类', category:'分类', timeline:'时间线', day:'时间线', projects:'项目', project:'项目', session:'项目' },
+  navMap: { overview:'总览', categories:'分类', category:'分类', timeline:'时间线', day:'时间线', projects:'项目', project:'项目', session:'项目', insight:'洞察', help:'帮助' },
 
   init() {
     window.addEventListener('hashchange', () => this.navigate(location.hash));
@@ -311,6 +385,8 @@ const Router = {
       case 'timeline':    renderTimeline(); break;
       case 'day':         renderDay(param); break;
       case 'projects':    renderProjects(); break;
+      case 'insight':     renderInsight(); break;
+      case 'help':        renderHelp(); break;
       case 'project':     renderProject(param); break;
       case 'session':     renderSession(param); break;
       default:            renderOverview();
@@ -509,6 +585,205 @@ function renderProjects() {
         ${p.coreTasks.length ? `<ul style="padding-left:16px;font-size:13px;color:var(--text2);margin-top:4px">${p.coreTasks.slice(0,3).map(t => `<li>${esc(trunc(t, 80))}</li>`).join('')}</ul>` : ''}
       </a>`;
     }).join('')}
+  </div>`;
+}
+
+// ── Insight ──
+async function renderInsight() {
+  app.innerHTML = '<div class="detail-page"><div class="loading">加载中...</div></div>';
+  let data;
+  try {
+    const res = await fetch('/api/insights');
+    if (!res.ok) { app.innerHTML = `<div class="detail-page"><p>加载失败 (${res.status})</p></div>`; return; }
+    data = await res.json();
+  } catch (e) {
+    app.innerHTML = '<div class="detail-page"><p>数据加载失败</p></div>';
+    return;
+  }
+
+  const e = data.efficiency;
+  const p = data.patterns;
+  const m = data.maturity;
+  const aha = data.ahaMoments || [];
+
+  const metricLabel = (metric) => {
+    const labels = { promptQualityRatio:'指令质量', iterationRounds:'迭代轮次', selfFixRate:'自主修复率', errorRate:'错误率', toolDiversity:'工具多样性', skillUsage:'Skill', planModeUsage:'PlanMode', avgMessageLength:'指令长度' };
+    return labels[metric] || metric;
+  };
+  const formatChange = (c) => {
+    const pct = Math.abs(c.relativeChange * 100).toFixed(0);
+    if (c.direction === 'improved') return c.delta > 0 ? '+' + pct + '%' : '-' + pct + '%';
+    return c.delta > 0 ? '+' + pct + '%' : '-' + pct + '%';
+  };
+  const renderSnapshotStats = (snap) => `<div class="aha-stat-item"><div class="stat-label">指令质量</div><div class="stat-value">${(snap.promptQualityRatio*100).toFixed(0)}%</div></div>
+    <div class="aha-stat-item"><div class="stat-label">迭代轮次</div><div class="stat-value">${snap.iterationRounds.toFixed(1)}</div></div>
+    <div class="aha-stat-item"><div class="stat-label">自主修复率</div><div class="stat-value">${(snap.selfFixRate*100).toFixed(0)}%</div></div>
+    <div class="aha-stat-item"><div class="stat-label">错误率</div><div class="stat-value">${(snap.errorRate*100).toFixed(0)}%</div></div>
+    <div class="aha-stat-item"><div class="stat-label">工具多样性</div><div class="stat-value">${snap.toolDiversity.toFixed(0)}</div></div>
+    <div class="aha-stat-item"><div class="stat-label">Skill</div><div class="stat-value">${snap.skillUsage?'✓':'✗'}</div></div>
+    <div class="aha-stat-item"><div class="stat-label">PlanMode</div><div class="stat-value">${snap.planModeUsage?'✓':'✗'}</div></div>
+    <div class="aha-stat-item"><div class="stat-label">指令长度</div><div class="stat-value">${snap.avgMessageLength.toFixed(0)}字</div></div>`;
+
+  const ahaHtml = aha.length ? aha.map(moment => `<div class="card aha-card">
+      <h2>AHA MOMENT</h2>
+      <div class="aha-timeline">
+        <div class="aha-marker"><div class="aha-date">${moment.date}</div><div class="aha-label">转折日</div></div>
+        <div class="aha-summary">${esc(moment.summary)}</div>
+      </div>
+      <div class="aha-changes">${moment.changes.filter(c => c.direction !== 'neutral').map(c => `<span class="aha-change-tag ${c.direction}">${metricLabel(c.metric)} ${formatChange(c)}</span>`).join('')}</div>
+      <div class="aha-before-after">
+        <div class="aha-period"><div class="period-label">前 7 天均值</div><div class="period-stats">${renderSnapshotStats(moment.beforeSnapshot)}</div></div>
+        <div class="aha-period"><div class="period-label">后 7 天均值</div><div class="period-stats">${renderSnapshotStats(moment.afterSnapshot)}</div></div>
+      </div>
+    </div>`).join('') : '';
+
+  const pctColor = e.avgPromptQuality >= 0.6 ? 'var(--green)' : e.avgPromptQuality >= 0.3 ? 'var(--orange)' : 'var(--red)';
+  const pctLabel = e.avgPromptQuality >= 0.6 ? '良好' : e.avgPromptQuality >= 0.3 ? '一般' : '待提升';
+  const pct = (e.avgPromptQuality * 100).toFixed(1);
+
+  const phaseLabel = { initial: '初始阶段', iterative: '迭代阶段', maintenance: '维护阶段' };
+  const phaseColor = { initial: 'var(--blue)', iterative: 'var(--green)', maintenance: 'var(--text3)' };
+
+  const totalFix = p.selfFixCount + p.guidedFixCount;
+  const selfFixPct = totalFix > 0 ? (p.selfFixCount / totalFix * 100).toFixed(0) : '—';
+
+  app.innerHTML = `<div class="bento">
+    <div class="card hero"><h1 class="hero-title">协作<em>洞察</em></h1><p class="hero-sub">深入分析你的 AI 编程实践，发现效率瓶颈与成长轨迹。</p></div>
+
+    ${ahaHtml}
+
+    <div class="card stat insight-stat">
+      <div class="val" style="color:${pctColor}">${pct}%</div>
+      <div class="lbl">指令质量</div>
+      <div class="sub" style="font-size:clamp(9px,0.8vw,12px);color:${pctColor};margin-top:2px">${pctLabel}</div>
+    </div>
+    <div class="card stat insight-stat">
+      <div class="val">${e.avgIterationRounds.toFixed(1)}</div>
+      <div class="lbl">平均迭代轮次</div>
+    </div>
+    <div class="card stat insight-stat">
+      <div class="val">${e.avgSessionLength.toFixed(1)}</div>
+      <div class="lbl">平均会话长度</div>
+    </div>
+
+    <div class="card insight-ability">
+      <h2>高级能力使用</h2>
+      <div class="ability-grid">
+        <span class="ability-tag ${e.advancedToolUsage.skill ? 'on' : ''}">${e.advancedToolUsage.skill ? '✓' : '✗'} Skill</span>
+        <span class="ability-tag ${e.advancedToolUsage.planMode ? 'on' : ''}">${e.advancedToolUsage.planMode ? '✓' : '✗'} Plan Mode</span>
+        <span class="ability-tag ${e.advancedToolUsage.compact ? 'on' : ''}">${e.advancedToolUsage.compact ? '✓' : '✗'} Compact</span>
+      </div>
+      ${e.lowQualityPrompts.length ? `<div style="margin-top:14px"><div style="font-size:12px;color:var(--text3);margin-bottom:6px">低质量指令词样本</div><div class="low-quality-list">${e.lowQualityPrompts.map(q => `<span class="lq-tag">${esc(q)}</span>`).join('')}</div></div>` : ''}
+    </div>
+
+    <div class="card insight-patterns">
+      <h2>解决模式</h2>
+      <div class="fix-compare">
+        <div class="fix-item"><div class="fix-num" style="color:var(--green)">${p.selfFixCount}</div><div class="fix-label">自主修复</div></div>
+        <div class="fix-divider"></div>
+        <div class="fix-item"><div class="fix-num" style="color:var(--blue)">${p.guidedFixCount}</div><div class="fix-label">引导修复</div></div>
+        <div class="fix-divider"></div>
+        <div class="fix-item"><div class="fix-num" style="color:var(--red)">${p.retryLoopCount}</div><div class="fix-label">反复试错</div></div>
+      </div>
+      ${totalFix > 0 ? `<div style="margin-top:12px;font-size:13px;color:var(--text2)">自主修复占比 <strong style="color:var(--green)">${selfFixPct}%</strong>，平均修复耗时 <strong>${fmtDurShort(p.avgFixTimeMs)}</strong></div>` : ''}
+      ${p.retryPatterns.length ? `<div style="margin-top:16px"><div style="font-size:12px;color:var(--text3);margin-bottom:8px">反复试错模式</div>
+      <div class="retry-list">${p.retryPatterns.map(rp => `<div class="retry-row"><div class="retry-err">${esc(rp.errorPattern)}</div><div class="retry-count">${rp.count}次</div><div class="retry-proj">${esc(rp.projectPath || '')}</div></div>`).join('')}</div></div>` : ''}
+    </div>
+
+    
+    <div class="card insight-maturity">
+      <h2>项目成熟度</h2>
+      ${m.projects.length ? `<table class="maturity-table"><thead><tr><th>项目</th><th>阶段</th><th>提交</th><th>推送</th><th>编辑深度</th></tr></thead><tbody>
+      ${m.projects.map(proj => `<tr>
+        <td class="proj-name">${esc(proj.name)}</td>
+        <td><span class="phase-tag" style="color:${phaseColor[proj.activePhase]}">${phaseLabel[proj.activePhase]}</span></td>
+        <td class="mono">${proj.commitCount}</td>
+        <td class="mono">${proj.hasPush ? '✓' : '✗'}</td>
+        <td class="mono">${proj.editDepth.toFixed(1)}</td>
+      </tr>`).join('')}
+      </tbody></table>` : '<div style="color:var(--text3);font-size:13px">暂无项目数据</div>'}
+    </div>
+
+    <footer>NoEffortWasted · 寸功不废</footer>
+  </div>`;
+}
+
+// ── Help ──
+function renderHelp() {
+  app.innerHTML = `<div class="bento">
+    <div class="card hero"><h1 class="hero-title">使用<em>指南</em></h1><p class="hero-sub">了解寸功不废的核心概念与使用方法，读懂你的 AI 编程数据。</p></div>
+
+    <div class="card help-usage">
+      <h2>如何使用</h2>
+      <div class="help-step"><div class="help-step-num">1</div><div class="help-step-text">编辑 <span class="help-tag">new.config.yaml</span> 配置数据源路径（Claude Code 数据目录），可选配置项目过滤、输出目录、服务端口等。</div></div>
+      <div class="help-step"><div class="help-step-num">2</div><div class="help-step-text">运行 <span class="help-tag">npm run serve</span> 扫描数据并启动 Web 服务，浏览器自动打开仪表盘。</div></div>
+      <div class="help-step"><div class="help-step-num">3</div><div class="help-step-text">在 <span class="help-tag">总览</span> 页查看整体概貌——会话数、消息数、AI处理时长、分类分布、工具排行。</div></div>
+      <div class="help-step"><div class="help-step-num">4</div><div class="help-step-text">深入各板块：<span class="help-tag">分类</span> 看六维归类，<span class="help-tag">时间线</span> 看每日活动，<span class="help-tag">项目</span> 看各项目详情，<span class="help-tag">洞察</span> 看协作效率与成长轨迹。</div></div>
+      <div class="help-step"><div class="help-step-num">5</div><div class="help-step-text">也可运行 <span class="help-tag">npm run scan</span> 只生成 Markdown 报告，或 <span class="help-tag">npm run insight</span> 只生成洞察报告。</div></div>
+    </div>
+
+    <div class="card help-timeline">
+      <h2>时间线：为什么一天会超过24小时？</h2>
+      <div class="help-def">
+        <div class="help-def-title">AI处理时间 vs 挂钟时间</div>
+        <div class="help-def-desc">页面展示的是 <strong>AI处理时间</strong>（Claude Code 报告的 turn_duration 累加），不是从开始到结束的挂钟时间。一个会话中你可能有大量等待思考的时间，AI 实际处理时间远小于挂钟跨度。</div>
+      </div>
+      <div class="help-def">
+        <div class="help-def-title">跨日会话的消息分日</div>
+        <div class="help-def-desc">跨日会话（比如 22:00 开始、次日 02:00 结束）的消息按各自 timestamp 分到对应日期。两天的 AI处理时间之和可能超过 24h——因为多个会话在同一天并行工作，它们的处理时间独立累加。一天有 3 个各 8 小时的会话，当天就显示 24h。</div>
+      </div>
+    </div>
+
+    <div class="card help-category">
+      <h2>六维分类体系</h2>
+      <div class="help-def-desc">基于 Claude Code 官方架构（核心 Agentic Loop + 扩展层），将每条操作归入 6 个维度：</div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">Core</span> Agentic Loop</div><div class="help-def-desc">用户指令、AI回复——对话的核心往返。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">Skills</span> 扩展层-Skills</div><div class="help-def-desc">Skill 工具调用——自定义 slash command 的触发。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">Hooks</span> 扩展层-Hooks</div><div class="help-def-desc">stop_hook_summary——会话结束时的钩子摘要。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">Memory</span> 扩展层-Memory</div><div class="help-def-desc">/memory 命令、MEMORY.md 读写——知识库管理操作。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">Tools</span> 内置工具</div><div class="help-def-desc">Bash、Read、Write、Edit、Glob、Grep 等代码操作工具。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">Prompts</span> 系统提示词</div><div class="help-def-desc">/model、/config、CLAUDE.md 编辑——配置与系统层面的操作。</div></div>
+    </div>
+
+    <div class="card help-metric">
+      <h2>洞察指标详解</h2>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">指令质量</span> promptQualityRatio</div><div class="help-def-desc">高质量用户指令（包含文件路径/代码片段/≥30字的需求描述）占总用户指令的比例。占比越高，说明你给 AI 的信息越充分，协作越高效。低于30%为"待提升"，30%-60%为"一般"，≥60%为"良好"。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">迭代轮次</span> avgIterationRounds</div><div class="help-def-desc">每个会话中 User↔Assistant 的往返次数。轮次越少，说明一次指令就达成目标，协作效率越高。过多轮次可能意味着指令不够精准或任务较复杂。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">会话长度</span> avgSessionLength</div><div class="help-def-desc">单会话平均消息数。过长可能意味着没有使用 /compact 压缩上下文，导致重复对话和效率下降。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">自主修复</span> selfFix</div><div class="help-def-desc">AI 自己发现错误并主动修复的次数。Error→Assistant 含"修复/fix/fixed"关键词，中间没有用户干预。自主修复率高说明 AI 的纠错能力强。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">引导修复</span> guidedFix</div><div class="help-def-desc">用户指出问题后 AI 才修复的次数。Error→User 含"bug/不对/报错"关键词→Assistant 修复。引导修复说明你起到了关键的把关作用。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">反复试错</span> retryLoop</div><div class="help-def-desc">同一错误模式在同一项目中出现 ≥3 次。意味着问题没有从根本上解决，需要改变策略或给出更精确的指令。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">项目成熟度阶段</span> activePhase</div><div class="help-def-desc"><strong>初始阶段</strong>：会话集中在 ≤3 天内，项目刚起步。<strong>迭代阶段</strong>：会话日期密度 > 50%，持续高频迭代。<strong>维护阶段</strong>：会话日期密度 ≤ 50%，间歇性维护改进。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">提交</span> commitCount</div><div class="help-def-desc">项目 git 仓库的提交总数。反映代码沉淀程度。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">推送</span> hasPush</div><div class="help-def-desc">项目是否配置了 git remote（推送到远程仓库）。有推送意味着代码已公开或团队协作。</div></div>
+      <div class="help-def"><div class="help-def-title"><span class="help-tag">编辑深度</span> editDepth</div><div class="help-def-desc">被 Edit 工具修改最多的 top5 文件的平均修改次数。深度高说明核心文件经过反复打磨，项目进入深度迭代阶段。</div></div>
+    </div>
+
+    <div class="card help-aha">
+      <h2>Aha 时刻</h2>
+      <div class="help-def">
+        <div class="help-def-title">什么是 Aha 时刻？</div>
+        <div class="help-def-desc">Aha 时刻是你与 AI 的协作方式发生<strong>正向结构性跃迁</strong>的日期。从这天起，你的指令质量、修复效率、工具使用等核心指标发生了显著且持续的正向变化。</div>
+      </div>
+      <div class="help-def">
+        <div class="help-def-title">如何检测？</div>
+        <div class="help-def-desc">系统按天计算指标快照（指令质量、迭代轮次、自主修复率、错误率、工具多样性等），用 7 天滑窗对比前后均值。当正向改善的指标数量多于反向指标，且综合得分超过阈值时，该日被标记为 Aha 时刻。</div>
+      </div>
+      <div class="help-def">
+        <div class="help-def-title">哪些信号会触发？</div>
+        <div class="help-def-desc">
+          <ul class="help-list">
+            <li>指令质量大幅提升（开始给出带文件路径和代码的需求描述）</li>
+            <li>开始使用 Skill、PlanMode 等高级能力</li>
+            <li>自主修复率显著上升（AI 纠错能力提升）</li>
+            <li>错误率明显下降</li>
+            <li>迭代轮次减少（更少往返就达成目标）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>NoEffortWasted · 寸功不废</footer>
   </div>`;
 }
 
